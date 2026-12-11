@@ -1,0 +1,1862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shūshu Study 🐼 · Playful Mandarin for Beginners (HSK 1–2)</title>
+<meta name="description" content="Play the free interactive HSK 1–2 Mandarin web app right in your browser. Prepay $5 for March 2027 Pro and unlock instant sample access to the next levels.">
+
+<!-- Editorial + App Typography -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+SC:wght@400;700;900&family=Nunito:wght@500;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  /* ==========================================================================
+     1. EDITORIAL CONTAINER DESIGN SYSTEM (SCOPED TO .editorial-shell)
+     ========================================================================== */
+  :root {
+    --ed-canvas: #FAF7F2;
+    --ed-surface: #FFFFFF;
+    --ed-surface-warm: #FFF4E6;
+    --ed-ink: #1E2230;
+    --ed-ink-muted: #5A6072;
+    --ed-border: #E6DFD5;
+    --ed-coral: #FF6B6B;
+    --ed-coral-dark: #E04E4E;
+    --ed-coral-soft: #FFE5E5;
+    --ed-amber: #F59E0B;
+    --ed-amber-soft: #FEF3C7;
+    --ed-jade: #10B981;
+    --ed-jade-soft: #D1FAE5;
+    --ed-radius-lg: 24px;
+    --ed-radius-md: 16px;
+    --ed-shadow-card: 0 12px 32px rgba(30, 34, 48, 0.06);
+    --ed-shadow-device: 0 28px 64px rgba(30, 34, 48, 0.16), 0 4px 16px rgba(30, 34, 48, 0.06);
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body.editorial-shell {
+    background-color: var(--ed-canvas);
+    color: var(--ed-ink);
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  .ed-serif {
+    font-family: 'Fraunces', Georgia, serif;
+    letter-spacing: -0.02em;
+  }
+
+  .ed-mono {
+    font-family: 'IBM Plex Mono', monospace;
+  }
+
+  .ed-container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* --- Sticky Editorial Masthead --- */
+  .ed-masthead {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(250, 247, 242, 0.9);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--ed-border);
+  }
+
+  .ed-masthead-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 70px;
+    gap: 16px;
+  }
+
+  .ed-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--ed-ink);
+  }
+
+  .ed-brand-title {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    font-size: 21px;
+    color: var(--ed-coral);
+  }
+
+  .ed-brand-title span {
+    color: var(--ed-ink);
+  }
+
+  .ed-edition-pill {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 99px;
+    background: var(--ed-jade-soft);
+    color: #065F46;
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    white-space: nowrap;
+  }
+
+  .ed-nav {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .ed-nav a {
+    text-decoration: none;
+    color: var(--ed-ink-muted);
+    font-size: 14px;
+    font-weight: 600;
+    transition: color 0.15s;
+  }
+
+  .ed-nav a:hover {
+    color: var(--ed-ink);
+  }
+
+  .ed-cta-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: var(--ed-ink);
+    color: #FFFFFF !important;
+    font-weight: 700;
+    font-size: 13px;
+    padding: 10px 18px;
+    border-radius: 99px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.15s, background 0.15s;
+    white-space: nowrap;
+  }
+
+  .ed-cta-btn:hover {
+    background: var(--ed-coral);
+    transform: translateY(-1px);
+  }
+
+  /* --- Split Hero Section --- */
+  .ed-hero {
+    padding: 44px 0 72px;
+    border-bottom: 1px solid var(--ed-border);
+  }
+
+  .ed-hero-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 48px;
+    align-items: start;
+  }
+
+  .ed-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ed-coral-dark);
+    background: var(--ed-coral-soft);
+    padding: 6px 12px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+  }
+
+  .ed-hero-h1 {
+    font-size: clamp(34px, 4.2vw, 52px);
+    font-weight: 800;
+    line-height: 1.12;
+    color: var(--ed-ink);
+    margin-bottom: 18px;
+  }
+
+  .ed-hero-lead {
+    font-size: 17px;
+    color: var(--ed-ink-muted);
+    max-width: 540px;
+    margin-bottom: 28px;
+  }
+
+  /* Free Status Pill */
+  .ed-free-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: var(--ed-surface);
+    border: 1.5px solid var(--ed-jade);
+    border-radius: var(--ed-radius-md);
+    padding: 14px 18px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 14px rgba(16, 185, 129, 0.08);
+  }
+
+  .ed-free-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--ed-jade);
+    box-shadow: 0 0 0 4px var(--ed-jade-soft);
+    flex-shrink: 0;
+  }
+
+  /* Pro Founder Pass Conversion Card */
+  .ed-pro-card {
+    background: var(--ed-surface);
+    border: 2px solid var(--ed-ink);
+    border-radius: var(--ed-radius-lg);
+    padding: 24px;
+    box-shadow: 6px 6px 0 var(--ed-ink);
+    position: relative;
+  }
+
+  .ed-pro-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+
+  .ed-pro-badge {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    background: var(--ed-amber-soft);
+    color: #92400E;
+    padding: 4px 10px;
+    border-radius: 6px;
+    border: 1px solid rgba(245, 158, 11, 0.4);
+  }
+
+  .ed-pro-price {
+    font-family: 'Fraunces', serif;
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--ed-ink);
+  }
+
+  .ed-pro-price small {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ed-ink-muted);
+  }
+
+  .ed-pro-title {
+    font-size: 19px;
+    font-weight: 800;
+    margin-bottom: 6px;
+    color: var(--ed-ink);
+  }
+
+  .ed-pro-desc {
+    font-size: 14px;
+    color: var(--ed-ink-muted);
+    margin-bottom: 16px;
+  }
+
+  .ed-form-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .ed-input {
+    flex: 1 1 210px;
+    padding: 13px 16px;
+    border: 2px solid var(--ed-border);
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ed-ink);
+    background: var(--ed-canvas);
+    transition: border-color 0.15s;
+  }
+
+  .ed-input:focus {
+    outline: none;
+    border-color: var(--ed-coral);
+    background: #FFFFFF;
+  }
+
+  .ed-submit-btn {
+    flex: 0 0 auto;
+    padding: 13px 20px;
+    border-radius: 12px;
+    background: var(--ed-coral);
+    color: #FFFFFF;
+    font-family: 'Nunito', sans-serif;
+    font-size: 15px;
+    font-weight: 900;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 0 var(--ed-coral-dark);
+    transition: transform 0.1s, box-shadow 0.1s;
+  }
+
+  .ed-submit-btn:hover {
+    background: #ff5858;
+  }
+
+  .ed-submit-btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 var(--ed-coral-dark);
+  }
+
+  .ed-micro-trust {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 12px;
+    font-size: 12px;
+    color: var(--ed-ink-muted);
+    font-weight: 600;
+  }
+
+  .ed-status-box {
+    display: none;
+    margin-top: 14px;
+    padding: 14px;
+    border-radius: 12px;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .ed-status-box.visible {
+    display: block;
+  }
+
+  .ed-status-box.success {
+    background: var(--ed-jade-soft);
+    border: 1.5px solid var(--ed-jade);
+    color: #064E3B;
+  }
+
+  .ed-status-box.info {
+    background: var(--ed-amber-soft);
+    border: 1.5px solid var(--ed-amber);
+    color: #78350F;
+  }
+
+  /* --- Right Column: Interactive Device Chassis --- */
+  .ed-device-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .ed-device-toolbar {
+    width: 100%;
+    max-width: 440px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    padding: 0 4px;
+  }
+
+  .ed-live-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ed-ink-muted);
+  }
+
+  .ed-live-indicator span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--ed-coral);
+    animation: edPulse 1.8s infinite;
+  }
+
+  @keyframes edPulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.45; transform: scale(0.85); }
+  }
+
+  .ed-expand-btn {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ed-ink);
+    background: var(--ed-surface);
+    border: 1px solid var(--ed-border);
+    padding: 5px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .ed-expand-btn:hover {
+    border-color: var(--ed-ink);
+  }
+
+  .ed-phone-chassis {
+    width: 100%;
+    max-width: 440px;
+    background: #1E2230;
+    border-radius: 42px;
+    padding: 14px;
+    box-shadow: var(--ed-shadow-device);
+    transition: max-width 0.3s ease;
+  }
+
+  .ed-phone-chassis.expanded {
+    max-width: 540px;
+  }
+
+  .ed-phone-notch {
+    width: 110px;
+    height: 18px;
+    background: #131620;
+    border-radius: 99px;
+    margin: 0 auto 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ed-phone-notch::after {
+    content: '';
+    width: 36px;
+    height: 4px;
+    border-radius: 99px;
+    background: #2C3246;
+  }
+
+  .shushu-device-screen {
+    background: #FFF9F0;
+    border-radius: 30px;
+    overflow: hidden;
+    height: 700px;
+    overflow-y: auto;
+    position: relative;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Custom subtle scrollbar inside device */
+  .shushu-device-screen::-webkit-scrollbar {
+    width: 5px;
+  }
+  .shushu-device-screen::-webkit-scrollbar-thumb {
+    background: rgba(45, 49, 66, 0.2);
+    border-radius: 99px;
+  }
+
+  /* --- Editorial Sections Below the Fold --- */
+  .ed-section {
+    padding: 76px 0;
+    border-bottom: 1px solid var(--ed-border);
+  }
+
+  .ed-section-header {
+    max-width: 660px;
+    margin-bottom: 44px;
+  }
+
+  .ed-section-kicker {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ed-coral-dark);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 8px;
+  }
+
+  .ed-section-h2 {
+    font-size: clamp(28px, 3.4vw, 40px);
+    font-weight: 800;
+    line-height: 1.18;
+    margin-bottom: 12px;
+  }
+
+  .ed-section-sub {
+    font-size: 16px;
+    color: var(--ed-ink-muted);
+  }
+
+  /* 4-Column Pedagogy Grid */
+  .ed-grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+
+  .ed-feature-card {
+    background: var(--ed-surface);
+    border: 1px solid var(--ed-border);
+    border-radius: var(--ed-radius-md);
+    padding: 24px;
+    box-shadow: var(--ed-shadow-card);
+  }
+
+  .ed-feature-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ed-coral);
+    margin-bottom: 12px;
+  }
+
+  .ed-feature-card h3 {
+    font-size: 18px;
+    font-weight: 800;
+    margin-bottom: 8px;
+    color: var(--ed-ink);
+  }
+
+  .ed-feature-card p {
+    font-size: 14px;
+    color: var(--ed-ink-muted);
+    line-height: 1.55;
+  }
+
+  /* Comparison / Roadmap Spread */
+  .ed-compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    align-items: stretch;
+  }
+
+  .ed-tier-card {
+    background: var(--ed-surface);
+    border: 1.5px solid var(--ed-border);
+    border-radius: var(--ed-radius-lg);
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .ed-tier-card.featured {
+    background: #FFFDF9;
+    border: 2px solid var(--ed-ink);
+    box-shadow: 8px 8px 0 var(--ed-ink);
+  }
+
+  .ed-tier-list {
+    list-style: none;
+    margin: 20px 0 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .ed-tier-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 15px;
+    color: var(--ed-ink);
+    font-weight: 500;
+  }
+
+  /* Editorial Footer */
+  .ed-footer {
+    padding: 48px 0;
+    background: var(--ed-surface);
+  }
+
+  .ed-footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .ed-footer-links {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .ed-footer-links a {
+    color: var(--ed-ink-muted);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .ed-footer-links a:hover {
+    color: var(--ed-coral);
+  }
+
+  /* Responsive Breakpoints */
+  @media (max-width: 980px) {
+    .ed-hero-grid {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+    .ed-grid-4 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .ed-compare-grid {
+      grid-template-columns: 1fr;
+    }
+    .ed-nav a {
+      display: none;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .ed-container {
+      padding: 0 16px;
+    }
+    .ed-hero {
+      padding: 24px 0 48px;
+    }
+    .ed-grid-4 {
+      grid-template-columns: 1fr;
+    }
+    .ed-phone-chassis {
+      padding: 8px;
+      border-radius: 30px;
+    }
+    .shushu-device-screen {
+      height: 640px;
+      border-radius: 22px;
+    }
+    .ed-expand-btn {
+      display: none;
+    }
+  }
+
+  /* ==========================================================================
+     2. EMBEDDED SHŪSHU STUDY HSK 1–2 APP STYLES (SCOPED TO .shushu-device-screen)
+     ========================================================================== */
+  .shushu-device-screen {
+    --bg:#FFF9F0; --panel:#FFFFFF; --ink:#2D3142; --inkSoft:#6B7280;
+    --line:#E5E7EB; --accent:#FF6B6B; --accentSoft:#FFE3E3;
+    --good:#10B981; --goodSoft:#D1FAE5; --bad:#EF4444; --badSoft:#FEE2E2;
+    --amber:#F59E0B; --blue:#3B82F6;
+    --tone1:#EF4444; --tone2:#10B981; --tone3:#3B82F6; --tone4:#8B5CF6; --tone5:#9CA3AF;
+    font-family:'Nunito',system-ui,sans-serif;
+    color:var(--ink);
+  }
+
+  .shushu-device-screen .serif { font-family:'Noto Sans SC',system-ui,sans-serif; }
+  .shushu-device-screen .mono { font-family:'IBM Plex Mono',monospace; }
+  .shushu-device-screen button { font-family:inherit; cursor:pointer; border:none; background:none; -webkit-tap-highlight-color:transparent; touch-action:manipulation; user-select:none; }
+  .shushu-device-screen .app { width:100%; background:var(--bg); display:flex; flex-direction:column; min-height:100%; position:relative; }
+
+  .shushu-device-screen .header { padding:16px 18px 0; display:flex; justify-content:space-between; align-items:center; }
+  .shushu-device-screen .logo { font-size:21px; font-weight:900; color:var(--accent); }
+  .shushu-device-screen .logo span { color:var(--ink); }
+  .shushu-device-screen .stats { display:flex; gap:8px; font-weight:800; font-size:14px; }
+  .shushu-device-screen .stat { display:flex; align-items:center; gap:4px; background:var(--panel); padding:5px 11px; border-radius:99px; border:2px solid var(--line); box-shadow:0 2px 4px rgba(0,0,0,0.05); }
+  .shushu-device-screen .stat.fire { border-color:var(--accent); color:var(--accent); }
+  .shushu-device-screen .stat.star { border-color:var(--amber); color:var(--amber); }
+  .shushu-device-screen .subhead { padding:4px 18px 10px; font-size:11px; color:var(--inkSoft); font-weight:700; }
+
+  .shushu-device-screen .tabs { display:flex; background:var(--panel); border-bottom:2px solid var(--line); padding:0 6px; gap:2px; overflow-x:auto; position:sticky; top:0; z-index:10; }
+  .shushu-device-screen .tabs::-webkit-scrollbar { display:none; }
+  .shushu-device-screen .tab { flex:1 0 auto; min-width:58px; padding:9px 5px; text-align:center; font-size:11px; font-weight:800; color:var(--inkSoft); border-bottom:3px solid transparent; transition:all 0.2s; }
+  .shushu-device-screen .tab.active { color:var(--accent); border-bottom-color:var(--accent); }
+  .shushu-device-screen .tab-icon { font-size:18px; display:block; margin-bottom:2px; }
+
+  .shushu-device-screen .content { flex:1; padding:14px; display:flex; flex-direction:column; gap:14px; }
+
+  .shushu-device-screen .pills { display:flex; gap:7px; overflow-x:auto; padding-bottom:4px; -webkit-overflow-scrolling:touch; }
+  .shushu-device-screen .pills::-webkit-scrollbar { display:none; }
+  .shushu-device-screen .pill { padding:7px 14px; border-radius:99px; font-size:12px; font-weight:800; border:2px solid var(--line); color:var(--inkSoft); white-space:nowrap; background:var(--panel); transition:all 0.2s; }
+  .shushu-device-screen .pill.active { border-color:var(--accent); background:var(--accent); color:#fff; box-shadow:0 4px 6px rgba(255,107,107,0.2); }
+
+  /* Flashcard */
+  .shushu-device-screen .card-scene { perspective:1200px; width:100%; max-width:330px; margin:0 auto; cursor:pointer; height:315px; touch-action:manipulation; }
+  .shushu-device-screen .card-inner { position:relative; width:100%; height:100%; transition:transform 0.5s cubic-bezier(0.34,1.56,0.64,1); transform-style:preserve-3d; }
+  .shushu-device-screen .card-inner.flipped { transform:rotateY(180deg); }
+  .shushu-device-screen .card-face { position:absolute; inset:0; backface-visibility:hidden; border-radius:20px; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:18px; text-align:center; box-shadow:0 8px 16px rgba(0,0,0,0.08); border:3px solid var(--line); overflow:hidden; }
+  .shushu-device-screen .card-front { background:#FFF; }
+  .shushu-device-screen .card-back { background:var(--accentSoft); border-color:var(--accent); transform:rotateY(180deg); gap:4px; }
+  .shushu-device-screen .card-img { width:100%; max-width:210px; height:120px; object-fit:cover; border-radius:12px; margin-bottom:8px; background:var(--line); }
+  .shushu-device-screen .emoji-big { font-size:60px; margin-bottom:8px; }
+  .shushu-device-screen .hanzi-front { font-size:60px; font-weight:900; color:var(--ink); }
+  .shushu-device-screen .hanzi-back { font-size:36px; font-weight:900; color:var(--accent); }
+  .shushu-device-screen .emoji-fallback { display:none; font-size:46px; margin-bottom:4px; }
+  .shushu-device-screen .pinyin-text { font-size:19px; font-weight:700; }
+  .shushu-device-screen .english-text { font-size:15px; color:var(--inkSoft); font-weight:700; }
+  .shushu-device-screen .tone1{color:var(--tone1)} .shushu-device-screen .tone2{color:var(--tone2)} .shushu-device-screen .tone3{color:var(--tone3)} .shushu-device-screen .tone4{color:var(--tone4)} .shushu-device-screen .tone5{color:var(--tone5)}
+  .shushu-device-screen .speak-hint { position:absolute; bottom:14px; font-size:12px; color:var(--inkSoft); font-weight:700; }
+
+  .shushu-device-screen .rate-btns { display:flex; gap:6px; justify-content:center; margin-top:14px; }
+  .shushu-device-screen .rate-btn { flex:1; padding:11px 4px; border-radius:12px; font-weight:800; font-size:12px; border:2px solid; transition:transform 0.1s; }
+  .shushu-device-screen .rate-btn:active { transform:scale(0.95); }
+
+  .shushu-device-screen .panel { background:var(--panel); border:2px solid var(--line); border-radius:16px; padding:15px; box-shadow:0 4px 6px rgba(0,0,0,0.02); }
+  .shushu-device-screen .panel h3 { font-size:18px; font-weight:900; margin-bottom:8px; }
+  .shushu-device-screen .panel .summary { font-size:13px; color:var(--inkSoft); margin-bottom:12px; line-height:1.5; font-weight:600; }
+  .shushu-device-screen .panel ul { list-style:none; display:flex; flex-direction:column; gap:8px; margin-bottom:14px; }
+  .shushu-device-screen .panel li { font-size:13px; line-height:1.5; padding-left:20px; position:relative; font-weight:600; }
+  .shushu-device-screen .panel li::before { content:'✨'; position:absolute; left:0; }
+  .shushu-device-screen .example-row { font-size:14px; background:var(--bg); border:2px solid var(--line); border-radius:12px; padding:10px; margin-bottom:8px; display:flex; align-items:center; gap:10px; font-weight:700; }
+  .shushu-device-screen .example-row .zh { color:var(--accent); }
+  .shushu-device-screen .example-row .en { color:var(--inkSoft); font-weight:600; }
+
+  .shushu-device-screen .practice-item { border:2px solid var(--line); background:var(--panel); border-radius:12px; padding:14px; margin-bottom:10px; }
+  .shushu-device-screen .practice-item .prompt { font-size:15px; margin-bottom:10px; line-height:1.6; font-weight:700; }
+  .shushu-device-screen .practice-item input { border:none; border-bottom:3px solid var(--inkSoft); background:transparent; text-align:center; font-size:16px; font-weight:800; width:85px; padding:0 4px; color:var(--ink); font-family:'Noto Sans SC',sans-serif; }
+  .shushu-device-screen .practice-item input.correct { border-bottom-color:var(--good); color:var(--good); }
+  .shushu-device-screen .practice-item input.wrong { border-bottom-color:var(--bad); color:var(--bad); }
+
+  .shushu-device-screen .btn-primary { background:var(--accent); color:#fff; border-radius:10px; padding:9px 18px; font-size:13px; font-weight:800; box-shadow:0 4px 0 #e04e4e; transition:all 0.1s; }
+  .shushu-device-screen .btn-primary:active { transform:translateY(2px); box-shadow:0 2px 0 #e04e4e; }
+  .shushu-device-screen .btn-green { background:var(--good); color:#fff; border-radius:10px; padding:9px 18px; font-size:13px; font-weight:800; box-shadow:0 4px 0 #0a9e6c; }
+  .shushu-device-screen .btn-green:active { transform:translateY(2px); box-shadow:0 2px 0 #0a9e6c; }
+  .shushu-device-screen .icon-btn { color:var(--accent); font-size:19px; }
+
+  /* Listening */
+  .shushu-device-screen .listen-sentence { display:flex; align-items:center; gap:10px; margin-bottom:10px; font-size:17px; font-weight:700; background:var(--bg); padding:10px; border-radius:12px; }
+
+  /* Stories */
+  .shushu-device-screen .dialogue-bubble { padding:11px 14px; border-radius:18px; margin-bottom:5px; max-width:85%; font-size:14px; font-weight:700; line-height:1.4; box-shadow:0 2px 4px rgba(0,0,0,0.05); }
+  .shushu-device-screen .dialogue-bubble.zh { background:var(--accentSoft); border:2px solid var(--accent); align-self:flex-start; color:var(--accent); }
+
+  /* Matching game */
+  .shushu-device-screen .match-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-top:10px; }
+  .shushu-device-screen .match-card { aspect-ratio:3/4; border-radius:12px; border:2px solid var(--line); background:var(--panel); display:flex; flex-direction:column; align-items:center; justify-content:center; cursor:pointer; transition:all 0.2s; position:relative; overflow:hidden; }
+  .shushu-device-screen .match-card.flipped { background:var(--accentSoft); border-color:var(--accent); transform:scale(0.95); }
+  .shushu-device-screen .match-card.matched { background:var(--goodSoft); border-color:var(--good); opacity:0.6; pointer-events:none; }
+  .shushu-device-screen .match-card .hanzi { font-size:22px; font-weight:900; }
+  .shushu-device-screen .match-card img { width:100%; height:100%; object-fit:cover; position:absolute; inset:0; }
+  .shushu-device-screen .match-card .mc-emoji { font-size:30px; }
+
+  /* Typing / Ear games */
+  .shushu-device-screen .type-input { width:100%; padding:12px; border:3px solid var(--line); border-radius:12px; font-size:20px; font-weight:800; text-align:center; font-family:'Noto Sans SC',sans-serif; color:var(--ink); background:var(--panel); margin-top:10px; }
+  .shushu-device-screen .type-input:focus { outline:none; border-color:var(--accent); }
+  .shushu-device-screen .type-input.correct { border-color:var(--good); color:var(--good); }
+  .shushu-device-screen .type-input.wrong { border-color:var(--bad); color:var(--bad); animation:shake 0.3s; }
+  @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)} }
+  .shushu-device-screen .ear-opt { display:block; width:100%; padding:14px; margin-bottom:8px; border:2px solid var(--line); border-radius:12px; background:var(--panel); font-size:26px; font-weight:900; text-align:center; }
+  .shushu-device-screen .ear-opt.ok { border-color:var(--good); background:var(--goodSoft); }
+  .shushu-device-screen .ear-opt.no { border-color:var(--bad); background:var(--badSoft); }
+  .shushu-device-screen .game-big { font-size:40px; font-weight:900; text-align:center; margin:8px 0; }
+  .shushu-device-screen .game-prompt { text-align:center; font-size:14px; color:var(--inkSoft); font-weight:700; }
+
+  /* Progress */
+  .shushu-device-screen .progress-bar-bg { background:var(--line); border-radius:99px; height:12px; overflow:hidden; margin:10px 0; }
+  .shushu-device-screen .progress-bar-fill { background:var(--accent); height:100%; border-radius:99px; transition:width 0.5s ease; }
+  .shushu-device-screen .stat-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px; }
+  .shushu-device-screen .stat-box { background:var(--bg); border:2px solid var(--line); border-radius:12px; padding:12px; text-align:center; }
+  .shushu-device-screen .stat-box .num { font-size:22px; font-weight:900; color:var(--accent); }
+  .shushu-device-screen .stat-box .label { font-size:12px; color:var(--inkSoft); font-weight:700; }
+
+  /* Toast notification inside app (replaces alert) */
+  .shushu-toast {
+    position: sticky;
+    bottom: 12px;
+    margin: 0 14px;
+    background: #1E2230;
+    color: #FFFFFF;
+    padding: 12px 16px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 800;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    z-index: 30;
+    animation: fadeUp 0.25s ease;
+  }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+</style>
+</head>
+<body class="editorial-shell">
+
+  <!-- ========================================================================
+       STICKY EDITORIAL MASTHEAD
+       ======================================================================== -->
+  <header class="ed-masthead">
+    <div class="ed-container ed-masthead-inner">
+      <a href="#top" class="ed-brand">
+        <span class="ed-brand-title">Shūshu<span>Study</span> 🐼</span>
+        <span class="ed-edition-pill">EDITION 01 · FREE</span>
+      </a>
+
+      <nav class="ed-nav">
+        <a href="#method">How It Works</a>
+        <a href="#roadmap">Free vs. March 2027 Pro</a>
+        <a href="mailto:learnmandarin@barbarbu.fr">Contact</a>
+        <a href="#reserve-pro" class="ed-cta-btn">Reserve Pro · $5</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       SPLIT HERO: EDITORIAL PITCH + EMBEDDED LIVE MANDARIN APP
+       ======================================================================== -->
+  <main id="top">
+    <section class="ed-hero">
+      <div class="ed-container ed-hero-grid">
+
+        <!-- Left Column: Editorial Story & $5 Pro Prepay Conversion -->
+        <div>
+          <div class="ed-eyebrow">ISSUE 01 · HSK 1–2 · SIMPLIFIED + MAINLAND AUDIO</div>
+          <h1 class="ed-serif ed-hero-h1">Learn Mandarin by playing, listening, and building real instincts.</h1>
+          <p class="ed-hero-lead">
+            Tap straight into our full HSK 1–2 interactive study studio right here on the page—on desktop or mobile, completely free, with zero signup walls.
+          </p>
+
+          <!-- Free Edition Status Banner -->
+          <div class="ed-free-banner">
+            <div style="display:flex; align-items:center; gap:12px;">
+              <div class="ed-free-dot"></div>
+              <div>
+                <div style="font-weight:800; font-size:14px; color:var(--ed-ink);">Playing Edition 01 Free Right Now</div>
+                <div style="font-size:12px; color:var(--ed-ink-muted); font-weight:600;">48 core words, 5 grammar labs, listening stories & 3 games.</div>
+              </div>
+            </div>
+            <span class="ed-mono" style="font-size:11px; font-weight:600; color:#065F46; background:var(--ed-jade-soft); padding:4px 8px; border-radius:6px;">$0 / FREE</span>
+          </div>
+
+          <!-- Pro Founder Pass Prepay Card ($5) -->
+          <div class="ed-pro-card" id="reserve-pro">
+            <div class="ed-pro-header">
+              <span class="ed-pro-badge">FOUNDER PASS · LAUNCHING MARCH 2027</span>
+              <div class="ed-pro-price">$5 <small>one-time prepay</small></div>
+            </div>
+            <h2 class="ed-pro-title">Prepay $5 for March 2027 Pro &amp; Unlock Sample Next Levels</h2>
+            <p class="ed-pro-desc">
+              Love the free HSK 1–2 edition? Reserve your lifetime Founder Pass for <strong>Shūshu Pro (March 2027)</strong> today for $5 and receive an automated email redirect with instant access to our playable HSK 2–3 sample levels.
+            </p>
+
+            <form id="hero-prepay-form" class="ed-form-row" novalidate>
+              <input type="email" id="hero-email" class="ed-input" placeholder="you@example.com" required aria-label="Email address for automated sample access">
+              <button type="submit" class="ed-submit-btn">Prepay $5 &amp; Unlock →</button>
+            </form>
+
+            <div class="ed-micro-trust">
+              <span>⚡ Automated email sample link</span>
+              <span>🔒 Powered by Stripe</span>
+              <span>🐼 Full Pro access March 2027</span>
+            </div>
+
+            <div id="hero-status" class="ed-status-box"></div>
+          </div>
+        </div>
+
+        <!-- Right Column: Interactive Phone Container Housing Full Shūshu Study App -->
+        <div class="ed-device-col">
+          <div class="ed-device-toolbar">
+            <div class="ed-live-indicator"><span></span> LIVE INTERACTIVE WEB APP · TAP TO PLAY</div>
+            <button type="button" class="ed-expand-btn" id="toggle-device-size">↔ Widen Frame</button>
+          </div>
+
+          <div class="ed-phone-chassis" id="phone-chassis">
+            <div class="ed-phone-notch"></div>
+            <div class="shushu-device-screen" id="shushu-screen">
+              <!-- EXACT SHŪSHU STUDY HSK 1–2 APPLICATION -->
+              <div class="app" id="app">
+                <div class="header">
+                  <div class="logo">Shūshu<span>Study</span> 🐼</div>
+                  <div class="stats">
+                    <div class="stat star">⭐ <span id="pts">0</span></div>
+                    <div class="stat fire">🔥 <span id="str">0</span></div>
+                  </div>
+                </div>
+                <div class="subhead">Mandarin for Beginners · HSK 1–2 · Simplified · Mainland Audio</div>
+                <div class="tabs" id="tabs">
+                  <button type="button" class="tab active" data-tab="vocab"><span class="tab-icon">🃏</span>Words</button>
+                  <button type="button" class="tab" data-tab="grammar"><span class="tab-icon">🧩</span>Grammar</button>
+                  <button type="button" class="tab" data-tab="listening"><span class="tab-icon">🎧</span>Listen</button>
+                  <button type="button" class="tab" data-tab="talk"><span class="tab-icon">💬</span>Stories</button>
+                  <button type="button" class="tab" data-tab="play"><span class="tab-icon">🎮</span>Play</button>
+                  <button type="button" class="tab" data-tab="progress"><span class="tab-icon">📊</span>Stats</button>
+                </div>
+                <div class="content" id="content"></div>
+                <div id="shushu-toast-slot"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         EDITORIAL SPREAD 01: PEDAGOGY & HOW IT WORKS
+         ====================================================================== -->
+    <section class="ed-section" id="method">
+      <div class="ed-container">
+        <div class="ed-section-header">
+          <div class="ed-section-kicker">01 · THE LEARNING LOOP</div>
+          <h2 class="ed-serif ed-section-h2">Designed so beginners remember tones, characters, and rhythm effortlessly.</h2>
+          <p class="ed-section-sub">
+            Every tab inside Shūshu Study reinforces the same core vocabulary from four angles—visual, auditory, structural, and playful.
+          </p>
+        </div>
+
+        <div class="ed-grid-4">
+          <article class="ed-feature-card">
+            <div class="ed-feature-num">STEP 01 · WORDS</div>
+            <h3>Color-Coded Tones &amp; SRS</h3>
+            <p>Each Pinyin syllable is color-coded by pitch contour (1st through 4th tone) and scheduled via spaced repetition right in your browser.</p>
+          </article>
+
+          <article class="ed-feature-card">
+            <div class="ed-feature-num">STEP 02 · GRAMMAR</div>
+            <h3>Zero-Jargon Sentence Blocks</h3>
+            <p>Master essential patterns like 是 (to be), 有 (to have), 喜欢 (to like), and 吗 questions with instant fill-in-the-blank drills.</p>
+          </article>
+
+          <article class="ed-feature-card">
+            <div class="ed-feature-num">STEP 03 · LISTEN &amp; STORIES</div>
+            <h3>Mainland Audio Dialogues</h3>
+            <p>Tap any speech bubble or story sentence to hear native Mandarin pronunciation at a learner-friendly pace, followed by comprehension checks.</p>
+          </article>
+
+          <article class="ed-feature-card">
+            <div class="ed-feature-num">STEP 04 · PLAY</div>
+            <h3>Three Arcade Mini-Games</h3>
+            <p>Test your reflexes with Hanzi Memory Match, Chinese Character Typing, and Ear Discrimination drills to earn stars and streaks.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         EDITORIAL SPREAD 02: FREE EDITION VS. MARCH 2027 PRO ROADMAP
+         ====================================================================== -->
+    <section class="ed-section" id="roadmap">
+      <div class="ed-container">
+        <div class="ed-section-header">
+          <div class="ed-section-kicker">02 · ITERATION ROADMAP</div>
+          <h2 class="ed-serif ed-section-h2">Play Edition 01 free today. Back the next iteration for $5.</h2>
+          <p class="ed-section-sub">
+            We believe language tools should prove their value before asking for a cent. Enjoy HSK 1–2 forever, and prepay $5 if you want early sample levels and full March 2027 Pro access.
+          </p>
+        </div>
+
+        <div class="ed-compare-grid">
+          <!-- Free Edition Card -->
+          <div class="ed-tier-card">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                <span class="ed-mono" style="font-size:12px; font-weight:600; color:#065F46; background:var(--ed-jade-soft); padding:4px 10px; border-radius:6px;">AVAILABLE NOW</span>
+                <span class="ed-serif" style="font-size:28px; font-weight:800;">$0</span>
+              </div>
+              <h3 class="ed-serif" style="font-size:26px; margin-bottom:8px;">Edition 01 · HSK 1–2 Core</h3>
+              <p style="font-size:14px; color:var(--ed-ink-muted);">Hosted on Cloudflare Pages for instant global loading on mobile and desktop.</p>
+
+              <ul class="ed-tier-list">
+                <li><span>✅</span> <strong>48 Core Vocabulary Cards</strong> across 6 everyday topics</li>
+                <li><span>✅</span> <strong>Spaced Repetition (SRS)</strong> + Tone Colorizer</li>
+                <li><span>✅</span> <strong>5 Grammar Lessons</strong> with interactive checks</li>
+                <li><span>✅</span> <strong>6 Listening Stories &amp; Dialogues</strong> with zh-CN audio</li>
+                <li><span>✅</span> <strong>3 Playable Games:</strong> Match, Type &amp; Hear-and-Pick</li>
+              </ul>
+            </div>
+
+            <a href="#top" class="ed-cta-btn" style="width:100%; padding:14px; font-size:14px; background:var(--ed-canvas); color:var(--ed-ink) !important; border:2px solid var(--ed-ink);">
+              ↑ Play Free Edition Above
+            </a>
+          </div>
+
+          <!-- March 2027 Pro Card -->
+          <div class="ed-tier-card featured">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                <span class="ed-mono" style="font-size:12px; font-weight:600; color:#92400E; background:var(--ed-amber-soft); padding:4px 10px; border-radius:6px;">MARCH 2027 RELEASE</span>
+                <span class="ed-serif" style="font-size:28px; font-weight:800;">$5 <small style="font-family:'Plus Jakarta Sans',sans-serif; font-size:13px; color:var(--ed-ink-muted); font-weight:600;">Founder Prepay</small></span>
+              </div>
+              <h3 class="ed-serif" style="font-size:26px; margin-bottom:8px;">Shūshu Pro · Next Levels</h3>
+              <p style="font-size:14px; color:var(--ed-ink-muted);">Prepay $5 today to receive an automated email redirect unlocking the playable sample next levels immediately.</p>
+
+              <ul class="ed-tier-list">
+                <li><span>⚡</span> <strong>Instant Sample Access:</strong> Automated email link to playable HSK 2–3 sample levels right after checkout</li>
+                <li><span>🚀</span> <strong>300+ Expanded Words &amp; Topics:</strong> Travel, Time, Weather, School &amp; Feelings</li>
+                <li><span>✍️</span> <strong>Stroke-Order Handwriting Canvas:</strong> Practice drawing characters</li>
+                <li><span>🗣️</span> <strong>AI Conversation Practice:</strong> Guided beginner roleplay</li>
+                <li><span>🖨️</span> <strong>Printable Illustrated Flashcard Decks</strong> for offline study</li>
+              </ul>
+            </div>
+
+            <form id="footer-prepay-form" class="ed-form-row" novalidate>
+              <input type="email" id="footer-email" class="ed-input" placeholder="Enter email for sample redirect..." required aria-label="Email address for Founder Prepay">
+              <button type="submit" class="ed-submit-btn">Prepay $5 →</button>
+            </form>
+            <div id="footer-status" class="ed-status-box"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       EDITORIAL FOOTER
+       ======================================================================== -->
+  <footer class="ed-footer">
+    <div class="ed-container ed-footer-inner">
+      <div>
+        <div class="ed-brand-title" style="font-size:18px; margin-bottom:4px;">Shūshu<span>Study</span> 🐼</div>
+        <div style="font-size:13px; color:var(--ed-ink-muted);">
+          Mandarin for Beginners · Edition 01 (Free) · Next Iteration Launching March 2027
+        </div>
+      </div>
+
+      <div class="ed-footer-links">
+        <a href="#top">Play Free App</a>
+        <a href="#method">How It Works</a>
+        <a href="#reserve-pro">$5 Founder Prepay</a>
+        <a href="mailto:learnmandarin@barbarbu.fr">learnmandarin@barbarbu.fr</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       CONTAINER & PAYMENT REDIRECT CONFIGURATION + SHŪSHU APP LOGIC
+       ======================================================================== -->
+  <script>
+    /**
+     * ========================================================================
+     * OWNER CONFIGURATION (CLOUDFLARE PAGES + STRIPE PAYMENT LINK)
+     * ------------------------------------------------------------------------
+     * 1. Create a free Stripe account -> Payment Links -> New Link ($5 one-time).
+     * 2. In Stripe Payment Link "After payment" settings, choose:
+     *    "Redirect customers to your website" -> paste your Sample Levels URL!
+     *    Stripe will also automatically email their receipt.
+     * 3. Paste your live Stripe URL into `stripePaymentLink` below.
+     * ========================================================================
+     */
+    const CONTAINER_CONFIG = {
+      stripePaymentLink: "https://buy.stripe.com/REPLACE_WITH_YOUR_5_DOLLAR_LINK",
+      sampleLevelsPreviewUrl: "#sample-levels-unlocked",
+      contactEmail: "learnmandarin@barbarbu.fr",
+      productName: "Shūshu Pro (March 2027) + Sample Next Levels",
+      priceUsd: 5
+    };
+
+    // Device Widen / Reset Toggle on Desktop
+    const toggleSizeBtn = document.getElementById('toggle-device-size');
+    const phoneChassis = document.getElementById('phone-chassis');
+    if (toggleSizeBtn && phoneChassis) {
+      toggleSizeBtn.addEventListener('click', () => {
+        const isExpanded = phoneChassis.classList.toggle('expanded');
+        toggleSizeBtn.textContent = isExpanded ? '↔ Compact Frame' : '↔ Widen Frame';
+      });
+    }
+
+    // Handle $5 Founder Prepay + Automated Email Redirect Flow
+    function handlePrepaySubmit(emailInputId, statusBoxId) {
+      const emailEl = document.getElementById(emailInputId);
+      const statusEl = document.getElementById(statusBoxId);
+      const email = (emailEl.value || '').trim();
+
+      if (!email || !email.includes('@') || !email.includes('.')) {
+        statusEl.className = 'ed-status-box info visible';
+        statusEl.innerHTML = 'Please enter a valid email address so we can send your automated sample access link.';
+        emailEl.focus();
+        return;
+      }
+
+      // Save prospect locally so returning visitors see their reservation
+      localStorage.setItem('shushu-founder-email', email);
+
+      const isConfigured = !CONTAINER_CONFIG.stripePaymentLink.includes('REPLACE_WITH_YOUR');
+      if (isConfigured) {
+        // Append prefilled_email parameter supported natively by Stripe Payment Links
+        const separator = CONTAINER_CONFIG.stripePaymentLink.includes('?') ? '&' : '?';
+        const checkoutUrl = `${CONTAINER_CONFIG.stripePaymentLink}${separator}prefilled_email=${encodeURIComponent(email)}`;
+        statusEl.className = 'ed-status-box success visible';
+        statusEl.innerHTML = `Redirecting <strong>${email}</strong> to secure $5 Stripe checkout...`;
+        window.location.href = checkoutUrl;
+      } else {
+        // Clean interactive confirmation preview until Stripe Payment Link is pasted
+        statusEl.className = 'ed-status-box success visible';
+        statusEl.innerHTML = `
+          <strong>✅ Prepay Intent Saved for ${email}!</strong><br>
+          Your $5 Founder Pass for <strong>March 2027 Pro</strong> is queued. Once you paste your Stripe Payment Link into <code>CONTAINER_CONFIG.stripePaymentLink</code>, clicking this button will take users straight to Stripe and trigger your automated email redirect to the HSK 2–3 sample levels.<br>
+          <span style="display:inline-block; margin-top:6px;">Questions? <a href="mailto:${CONTAINER_CONFIG.contactEmail}" style="color:#064E3B; font-weight:700;">${CONTAINER_CONFIG.contactEmail}</a></span>
+        `;
+      }
+    }
+
+    document.getElementById('hero-prepay-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      handlePrepaySubmit('hero-email', 'hero-status');
+    });
+
+    document.getElementById('footer-prepay-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      handlePrepaySubmit('footer-email', 'footer-status');
+    });
+
+    // ========================================================================
+    // SHŪSHU STUDY HSK 1–2 INTERACTIVE APP ENGINE (100% PRESERVED)
+    // ========================================================================
+    const TOPICS = [
+      { id:"basics",  label:"💪🏿 Basics"  },
+      { id:"animals", label:"🐾 Animals" },
+      { id:"food",    label:"🍎 Food"    },
+      { id:"family",  label:"👨🏿‍👩🏿‍👧🏿‍👦🏿 Family" },
+      { id:"numbers", label:"🔢 Numbers" },
+      { id:"colors",  label:"🎨 Colors"  }
+    ];
+
+    const VOCAB = {
+      basics: [
+        { h:"你",   p:"nǐ",        e:"you",           emoji:"🤟🏿" },
+        { h:"好",   p:"hǎo",       e:"good / well",   emoji:"👍🏿" },
+        { h:"我",   p:"wǒ",        e:"I / me",        emoji:"🙋🏿‍♂️" },
+        { h:"谢谢", p:"xiè xie",   e:"thank you",     emoji:"🙏🏿 " },
+        { h:"再见", p:"zài jiàn",  e:"goodbye",       emoji:"👋🏿" },
+        { h:"爱",   p:"ài",        e:"love",          emoji:"❤️" },
+        { h:"吃",   p:"chī",       e:"eat",           emoji:"😋" },
+        { h:"喝",   p:"hē",        e:"drink",         emoji:"🥤" },
+        { h:"很",   p:"hěn",       e:"very",          emoji:"✨" },
+        { h:"不",   p:"bù",        e:"not / no",      emoji:"🚫" }
+      ],
+      animals: [
+        { h:"猫",   p:"māo",     e:"cat",       emoji:"🐱", img:"images/animals-cat.jpg" },
+        { h:"狗",   p:"gǒu",     e:"dog",       emoji:"🐶", img:"images/animals-dog.jpg" },
+        { h:"熊猫", p:"xióng māo", e:"panda",   emoji:"🐼", img:"images/animals-panda.jpg" },
+        { h:"老虎", p:"lǎo hǔ",  e:"tiger",     emoji:"🐯", img:"images/animals-tiger.jpg" },
+        { h:"大象", p:"dà xiàng", e:"elephant", emoji:"🐘", img:"images/animals-elephant.jpg" },
+        { h:"猴子", p:"hóu zi",  e:"monkey",    emoji:"🐒", img:"images/animals-monkey.jpg" },
+        { h:"鸟",   p:"niǎo",    e:"bird",      emoji:"🐦", img:"images/animals-bird.jpg" },
+        { h:"鱼",   p:"yú",      e:"fish",      emoji:"🐟", img:"images/animals-fish.jpg" }
+      ],
+      food: [
+        { h:"苹果", p:"píng guǒ", e:"apple",      emoji:"🍎", img:"images/food-apple.jpg" },
+        { h:"香蕉", p:"xiāng jiāo", e:"banana",   emoji:"🍌", img:"images/food-banana.jpg" },
+        { h:"米饭", p:"mǐ fàn",   e:"rice",       emoji:"🍚", img:"images/food-rice.jpg" },
+        { h:"面条", p:"miàn tiáo", e:"noodles",   emoji:"🍜", img:"images/food-noodles.jpg" },
+        { h:"饺子", p:"jiǎo zi",  e:"dumpling",   emoji:"🥟", img:"images/food-dumpling.jpg" },
+        { h:"西瓜", p:"xī guā",   e:"watermelon", emoji:"🍉", img:"images/food-watermelon.jpg" },
+        { h:"牛奶", p:"niú nǎi",  e:"milk",       emoji:"🥛", img:"images/food-milk.jpg" },
+        { h:"水",   p:"shuǐ",     e:"water",      emoji:"💧", img:"images/food-water.jpg" }
+      ],
+      family: [
+        { h:"妈妈", p:"mā ma",   e:"mom",            emoji:"👩🏿‍🏫", img:"images/family-mom.jpg" },
+        { h:"爸爸", p:"bà ba",   e:"dad",            emoji:"👨🏿‍⚕️", img:"images/family-dad.jpg" },
+        { h:"姐姐", p:"jiě jie", e:"older sister",   emoji:"👩🏿‍🎓", img:"images/family-sister-older.jpg" },
+        { h:"哥哥", p:"gē ge",   e:"older brother",  emoji:"👨🏿‍🎓", img:"images/family-brother-older.jpg" },
+        { h:"弟弟", p:"dì di",   e:"younger brother", emoji:"👦🏿", img:"images/family-brother-younger.jpg" },
+        { h:"妹妹", p:"mèi mei", e:"younger sister", emoji:"👧🏿", img:"images/family-sister-younger.jpg" },
+        { h:"奶奶", p:"nǎi nai", e:"grandma",        emoji:"👵🏿", img:"images/family-grandma.jpg" },
+        { h:"爷爷", p:"yé ye",   e:"grandpa",        emoji:"👴🏿", img:"images/family-grandpa.jpg" }
+      ],
+      numbers: [
+        { h:"一", p:"yī",   e:"one",   emoji:"1️⃣", img:"images/numbers-1.jpg" },
+        { h:"二", p:"èr",   e:"two",   emoji:"2️⃣", img:"images/numbers-2.jpg" },
+        { h:"三", p:"sān",  e:"three", emoji:"3️⃣", img:"images/numbers-3.jpg" },
+        { h:"四", p:"sì",   e:"four",  emoji:"4️⃣", img:"images/numbers-4.jpg" },
+        { h:"五", p:"wǔ",   e:"five",  emoji:"5️⃣", img:"images/numbers-5.jpg" },
+        { h:"六", p:"liù",  e:"six",   emoji:"6️⃣", img:"images/numbers-6.jpg" },
+        { h:"七", p:"qī",   e:"seven", emoji:"7️⃣", img:"images/numbers-7.jpg" },
+        { h:"八", p:"bā",   e:"eight", emoji:"8️⃣", img:"images/numbers-8.jpg" },
+        { h:"九", p:"jiǔ",  e:"nine",  emoji:"9️⃣", img:"images/numbers-9.jpg" },
+        { h:"十", p:"shí",  e:"ten",   emoji:"🔟", img:"images/numbers-10.jpg" }
+      ],
+      colors: [
+        { h:"红", p:"hóng",  e:"red",    emoji:"🔴", img:"images/colors-red.jpg" },
+        { h:"蓝", p:"lán",   e:"blue",   emoji:"🔵", img:"images/colors-blue.jpg" },
+        { h:"绿", p:"lǜ",    e:"green",  emoji:"🟢", img:"images/colors-green.jpg" },
+        { h:"黄", p:"huáng", e:"yellow", emoji:"🟡", img:"images/colors-yellow.jpg" },
+        { h:"黑", p:"hēi",   e:"black",  emoji:"⚫", img:"images/colors-black.jpg" },
+        { h:"白", p:"bái",   e:"white",  emoji:"⚪", img:"images/colors-white.jpg" }
+      ]
+    };
+
+    const GRAMMAR = [
+      { id:"g1", title:"🙋🏿‍♂️ I am... (是)",
+        summary:"Use 是 (shì) to say who or what you are. It's like the equals sign (=).",
+        points:["I am = 我是 (wǒ shì)","You are = 你是 (nǐ shì)","He/She is = 他/她是 (tā shì)"],
+        examples:[["我是学生。","Wǒ shì xué shēng.","I am a student."],["他是哥哥。","Tā shì gē ge.","He is the older brother."]],
+        practice:[{ p:"我 ___ 学生。 (am)", a:"是" },{ p:"你 ___ 姐姐。 (are)", a:"是" }] },
+      { id:"g2", title:"🎁 I have... (有)",
+        summary:"Use 有 (yǒu) to say you have something. Like a treasure chest!",
+        points:["I have = 我有 (wǒ yǒu)","I don't have = 我没有 (wǒ méi yǒu)","Do you have? = 你有...吗？ (nǐ yǒu... ma?)"],
+        examples:[["我有一只猫。","Wǒ yǒu yī zhī māo.","I have one cat."],["你有苹果吗？","Nǐ yǒu píng guǒ ma?","Do you have an apple?"]],
+        practice:[{ p:"我 ___ 一个苹果。 (have)", a:"有" },{ p:"我 ___ 钱。 (don't have)", a:"没" }] },
+      { id:"g3", title:"❤️ I like... (喜欢)",
+        summary:"Use 喜欢 (xǐ huān) to talk about your favorite things!",
+        points:["I like = 我喜欢 (wǒ xǐ huān)","I don't like = 我不喜欢 (wǒ bù xǐ huān)","Put the thing you like right after!"],
+        examples:[["我喜欢吃米饭。","Wǒ xǐ huān chī mǐ fàn.","I like to eat rice."],["他喜欢狗。","Tā xǐ huān gǒu.","He likes dogs."]],
+        practice:[{ p:"我 ___ 熊猫。 (like)", a:"喜欢" },{ p:"她 ___ 喝水。 (likes)", a:"喜欢" }] },
+      { id:"g4", title:"🤲🏿 I want... (想 / 要)",
+        summary:"Use 想 (xiǎng) or 要 (yào) when you want something. 想 is a polite wish, 要 is a strong demand.",
+        points:["I want (polite) = 我想 (wǒ xiǎng)","I want (strong) = 我要 (wǒ yào)","I want to eat = 我想吃 (wǒ xiǎng chī)"],
+        examples:[["我想喝水。","Wǒ xiǎng hē shuǐ.","I want to drink water."],["我要吃饺子！","Wǒ yào chī jiǎo zi!","I want to eat dumplings!"]],
+        practice:[{ p:"我 ___ 吃面条。 (want to eat)", a:"想" },{ p:"他 ___ 买苹果。 (wants to buy)", a:"要" }] },
+      { id:"g5", title:"❓ Questions (吗) & No (不)",
+        summary:"Add 吗 (ma) to the end of a statement to make a yes/no question. Use 不 (bù) to say you DON'T do something.",
+        points:["Question = statement + 吗？","I don't like = 我不喜欢 (wǒ bù xǐ huān)","I don't have = 我没有 (wǒ méi yǒu)"],
+        examples:[["你喜欢猫吗？","Nǐ xǐ huān māo ma?","Do you like cats?"],["我不喝牛奶。","Wǒ bù hē niú nǎi.","I don't drink milk."]],
+        practice:[{ p:"你喜欢狗 ___ ？ (question word)", a:"吗" },{ p:"我 ___ 喜欢牛奶。 (don't)", a:"不" },{ p:"我 ___ 有弟弟。 (don't have)", a:"没" }] }
+    ];
+
+    const LISTENING = {
+      basics: { text:"你好！我叫小明。你好吗？我很好，谢谢！我爱我的家。再见！", emoji:"👋🏿",
+        trans:"Hello! My name is Xiaoming. How are you? I'm very well, thank you! I love my family. Goodbye!",
+        q:[{ q:"How does he feel?", opts:["很好 Very well","很饿 Very hungry","很渴 Very thirsty"], a:0 }] },
+      animals: { text:"我有一只猫和一只狗。猫很小，狗很大。我喜欢熊猫，但是我没有熊猫。", emoji:"🐱🐶🐼",
+        trans:"I have a cat and a dog. The cat is small, the dog is big. I like pandas, but I don't have a panda.",
+        q:[{ q:"What animal do they NOT have?", opts:["猫 Cat 🐱","狗 Dog 🐶","熊猫 Panda 🐼"], a:2 }] },
+      food: { text:"今天我很饿。我想吃米饭和面条。我也想吃西瓜。我不喜欢喝牛奶。", emoji:"🍚🍜🍉",
+        trans:"Today I am very hungry. I want to eat rice and noodles. I also want to eat watermelon. I don't like drinking milk.",
+        q:[{ q:"What do they NOT like?", opts:["米饭 Rice 🍚","面条 Noodles 🍜","牛奶 Milk 🥛"], a:2 }] },
+      family: { text:"这是我的家。这是我的爸爸和妈妈。这是我的哥哥和姐姐。我爱我的家。", emoji:"👨🏿‍👩🏿‍👦🏿",
+        trans:"This is my family. This is my dad and mom. This is my older brother and older sister. I love my family.",
+        q:[{ q:"Who is in the family?", opts:["老师 Teachers","爸爸和妈妈 Parents & siblings","朋友 Friends"], a:1 }] },
+      numbers: { text:"一，二，三，四，五。六，七，八，九，十。我有五个苹果，你有三个香蕉。", emoji:"🔢🍎🍌",
+        trans:"One, two, three, four, five. Six, seven, eight, nine, ten. I have five apples, you have three bananas.",
+        q:[{ q:"How many apples do I have? (苹果)", opts:["3 三","5 五","10 十"], a:1 }] },
+      colors: { text:"我喜欢红色和蓝色。我的猫是白色的，狗是黑色的。西瓜是绿色的，香蕉是黄色的。", emoji:"🎨",
+        trans:"I like red and blue. My cat is white, and the dog is black. Watermelon is green, bananas are yellow.",
+        q:[{ q:"What color is the cat? (猫)", opts:["白色 White ⚪","黑色 Black ⚫","红色 Red 🔴"], a:0 }] }
+    };
+
+    const STORIES = {
+      basics: [
+        { zh:"你好！你叫什么名字？", en:"Hello! What's your name?" },
+        { zh:"我叫小红。你呢？", en:"My name is Xiaohong. And you?" },
+        { zh:"我叫小明。很高兴认识你！", en:"My name is Xiaoming. Nice to meet you!" },
+        { zh:"我也是！再见！👋🏿", en:"Me too! Goodbye!" }
+      ],
+      animals: [
+        { zh:"你好！你喜欢什么动物？", en:"Hello! What animal do you like?" },
+        { zh:"我喜欢熊猫！你呢？", en:"I like pandas! And you?" },
+        { zh:"我喜欢狗。你有狗吗？", en:"I like dogs. Do you have a dog?" },
+        { zh:"没有，但是我有一只猫。🐱", en:"No, but I have a cat." }
+      ],
+      food: [
+        { zh:"你饿了吗？", en:"Are you hungry?" },
+        { zh:"是的，我想吃饺子。", en:"Yes, I want to eat dumplings." },
+        { zh:"我也想吃！你喜欢喝水吗？", en:"I want to eat too! Do you like drinking water?" },
+        { zh:"喜欢。我不喜欢喝牛奶。", en:"Yes. I don't like drinking milk." }
+      ],
+      family: [
+        { zh:"这是你的照片吗？", en:"Is this your photo?" },
+        { zh:"是的！这是我的家人。", en:"Yes! This is my family." },
+        { zh:"这是谁？", en:"Who is this?" },
+        { zh:"这是我的哥哥。他很高！", en:"This is my older brother. He is very tall!" }
+      ],
+      numbers: [
+        { zh:"你有几个苹果？", en:"How many apples do you have?" },
+        { zh:"我有三个。你呢？", en:"I have three. And you?" },
+        { zh:"我有五个！", en:"I have five!" },
+        { zh:"哇！我们一共有八个。", en:"Wow! We have eight in total." }
+      ],
+      colors: [
+        { zh:"你喜欢什么颜色？", en:"What color do you like?" },
+        { zh:"我喜欢红色！🔴", en:"I like red!" },
+        { zh:"我喜欢蓝色。天空是蓝色的。", en:"I like blue. The sky is blue." },
+        { zh:"对！大海也是蓝色的。🌊", en:"Right! The sea is blue too." }
+      ]
+    };
+
+    const state = {
+      tab:'vocab', topic:'basics',
+      srs: JSON.parse(localStorage.getItem('srs-shushu-v4') || '{}'),
+      queue: [], qIdx: 0, flipped: false,
+      grammarIdx: 0, practiceAnswers: {},
+      points: parseInt(localStorage.getItem('pts-shushu-v4') || '0'),
+      streak: parseInt(localStorage.getItem('str-shushu-v4') || '0'),
+      gameMode: 'match',
+      matchCards: [], matchFlipped: [], matchMatches: 0, matchLocked: false,
+      typeDeck: [], typeIdx: 0, typeScore: 0,
+      earWord: null, earOpts: [], earLocked: false, earDone: false
+    };
+
+    function showToast(msg) {
+      const slot = document.getElementById('shushu-toast-slot');
+      if (!slot) return;
+      slot.innerHTML = `<div class="shushu-toast">${msg}</div>`;
+      setTimeout(() => { if (slot) slot.innerHTML = ''; }, 3200);
+    }
+
+    function save() {
+      localStorage.setItem('srs-shushu-v4', JSON.stringify(state.srs));
+      localStorage.setItem('pts-shushu-v4', state.points);
+      localStorage.setItem('str-shushu-v4', state.streak);
+      document.getElementById('pts').innerText = state.points;
+      document.getElementById('str').innerText = state.streak;
+    }
+
+    function buildDeck() {
+      const out = [];
+      TOPICS.forEach(t => (VOCAB[t.id] || []).forEach((v, i) => out.push({ id:`${t.id}-${i}`, topic:t.id, ...v })));
+      return out;
+    }
+    const DECK = buildDeck();
+
+    function reviewCard(cardId, rating) {
+      const DAY = 86400000;
+      const prev = state.srs[cardId] || { ef:2.5, interval:0, reps:0, due:Date.now() };
+      let { ef, interval, reps } = prev;
+      if (rating === 0) { reps = 0; interval = 1; ef = Math.max(1.3, ef - 0.2); state.streak = 0; }
+      else {
+        if (reps === 0) interval = 1; else if (reps === 1) interval = 3; else interval = Math.max(1, Math.round(interval * ef));
+        reps += 1;
+        if (rating === 1) { ef = Math.max(1.3, ef - 0.15); state.points += 5; }
+        if (rating === 2) { state.points += 10; state.streak += 1; }
+        if (rating === 3) { ef = ef + 0.15; state.points += 15; state.streak += 1; }
+      }
+      state.srs[cardId] = { ef, interval, reps, due: Date.now() + interval * DAY };
+      save();
+    }
+
+    function buildQueue() {
+      const now = Date.now();
+      const scope = state.topic === 'all' ? DECK : DECK.filter(c => c.topic === state.topic);
+      const due = scope.filter(c => state.srs[c.id] && state.srs[c.id].due <= now);
+      const fresh = scope.filter(c => !state.srs[c.id]).slice(0, 6);
+      return shuffle([...due, ...fresh]);
+    }
+    function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+    const toneMarks = {'ā':1,'á':2,'ǎ':3,'à':4,'ē':1,'é':2,'ě':3,'è':4,'ī':1,'í':2,'ǐ':3,'ì':4,'ō':1,'ó':2,'ǒ':3,'ò':4,'ū':1,'ú':2,'ǔ':3,'ù':4,'ǖ':1,'ǘ':2,'ǚ':3,'ǜ':4};
+    function colorize(text) {
+      return text.split(' ').map(syl => {
+        let tone = 5;
+        for (let char of syl) { if (toneMarks[char]) { tone = toneMarks[char]; break; } }
+        return `<span class="tone${tone}">${syl}</span>`;
+      }).join(' ');
+    }
+
+    function speak(text, rate) {
+      if (!('speechSynthesis' in window)) return;
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'zh-CN'; u.rate = rate || 0.8;
+      const voices = speechSynthesis.getVoices();
+      const match = voices.find(v => v.lang === 'zh-CN') || voices.find(v => v.lang.startsWith('zh'));
+      if (match) u.voice = match;
+      speechSynthesis.speak(u);
+    }
+
+    function render() {
+      document.querySelectorAll('#tabs .tab').forEach(t => t.classList.toggle('active', t.dataset.tab === state.tab));
+      const content = document.getElementById('content');
+      if (state.tab === 'vocab') renderVocab(content);
+      else if (state.tab === 'grammar') renderGrammar(content);
+      else if (state.tab === 'listening') renderListening(content);
+      else if (state.tab === 'talk') renderTalk(content);
+      else if (state.tab === 'play') renderPlay(content);
+      else if (state.tab === 'progress') renderProgress(content);
+      save();
+    }
+
+    function renderPills(containerId, activeId, onClick, showAll) {
+      const el = document.getElementById(containerId);
+      el.innerHTML = '';
+      const topics = showAll ? [{ id:'all', label:'🎲 Mix' }, ...TOPICS] : TOPICS;
+      topics.forEach(t => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `pill ${t.id === activeId ? 'active' : ''}`;
+        btn.innerHTML = t.label;
+        btn.onclick = () => onClick(t.id);
+        el.appendChild(btn);
+      });
+    }
+
+    function pictureHTML(card, cls) {
+      if (card.img) return `<img src="${card.img}" alt="${card.e}" class="${cls}" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><div class="emoji-fallback">${card.emoji}</div>`;
+      return `<div class="emoji-big">${card.emoji}</div>`;
+    }
+
+    function renderVocab(el) {
+      if (state.queue.length === 0 || state.qIdx >= state.queue.length) {
+        state.queue = buildQueue(); state.qIdx = 0;
+      }
+      el.innerHTML = `<div class="pills" id="vocab-pills"></div><div id="vocab-card"></div>`;
+      renderPills('vocab-pills', state.topic, (id) => { state.topic = id; state.queue = buildQueue(); state.qIdx = 0; render(); }, true);
+
+      const cardEl = document.getElementById('vocab-card');
+      if (state.queue.length === 0) {
+        cardEl.innerHTML = `<div class="panel" style="text-align:center; padding:36px;"><h3>🎉 All caught up!</h3><p style="color:var(--inkSoft)">Switch topics above or come back tomorrow for spaced review!</p></div>`;
+        return;
+      }
+
+      const card = state.queue[state.qIdx];
+      cardEl.innerHTML = `
+        <div class="card-scene" id="flashcard">
+          <div class="card-inner ${state.flipped ? 'flipped' : ''}">
+            <div class="card-face card-front">
+              <div class="hanzi-front serif">${card.h}</div>
+              <div class="speak-hint">Tap to flip &amp; hear it! ☝🏿🔊</div>
+            </div>
+            <div class="card-face card-back">
+              ${pictureHTML(card, 'card-img')}
+              <div class="hanzi-back serif">${card.h}</div>
+              <div class="pinyin-text mono">${colorize(card.p)}</div>
+              <div class="english-text">${card.e}</div>
+              <button type="button" class="icon-btn" id="btn-speak" style="font-size:24px; margin-top:4px;">🔊</button>
+            </div>
+          </div>
+        </div>
+        ${state.flipped ? `
+          <div class="rate-btns">
+            <button type="button" class="rate-btn" style="background:var(--badSoft); border-color:var(--bad); color:var(--bad);" data-rate="0">😣 Again</button>
+            <button type="button" class="rate-btn" style="background:#FEF3C7; border-color:var(--amber); color:var(--amber);" data-rate="1">🤔 Hard</button>
+            <button type="button" class="rate-btn" style="background:var(--goodSoft); border-color:var(--good); color:var(--good);" data-rate="2">😊 Good</button>
+            <button type="button" class="rate-btn" style="background:var(--accentSoft); border-color:var(--accent); color:var(--accent);" data-rate="3">🤩 Easy</button>
+          </div>` : ''}
+      `;
+
+      document.getElementById('flashcard').onclick = (e) => {
+        if (e.target.closest('button')) return;
+        state.flipped = !state.flipped;
+        if (state.flipped) speak(card.h);
+        render();
+      };
+      const speakBtn = document.getElementById('btn-speak');
+      if (speakBtn) speakBtn.onclick = (e) => { e.stopPropagation(); speak(card.h); };
+
+      cardEl.querySelectorAll('.rate-btn').forEach(btn => {
+        btn.onclick = () => {
+          reviewCard(card.id, parseInt(btn.dataset.rate));
+          state.flipped = false; state.qIdx++;
+          render();
+        };
+      });
+    }
+
+    function renderGrammar(el) {
+      el.innerHTML = `<div class="pills" id="gram-lessons"></div><div id="gram-lesson-panel"></div>`;
+
+      const lessonsEl = document.getElementById('gram-lessons');
+      GRAMMAR.forEach((g, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `pill ${i === state.grammarIdx ? 'active' : ''}`;
+        btn.innerHTML = g.title;
+        btn.onclick = () => { state.grammarIdx = i; state.practiceAnswers = {}; render(); };
+        lessonsEl.appendChild(btn);
+      });
+
+      const lesson = GRAMMAR[state.grammarIdx];
+      const panelEl = document.getElementById('gram-lesson-panel');
+      panelEl.innerHTML = `
+        <div class="panel">
+          <h3>${lesson.title}</h3>
+          <div class="summary">${lesson.summary}</div>
+          <ul>${lesson.points.map(p => `<li>${p}</li>`).join('')}</ul>
+          ${lesson.examples.map(ex => `
+            <div class="example-row">
+              <button type="button" class="icon-btn" onclick="speak('${ex[0]}')">🔊</button>
+              <span class="zh serif">${ex[0]}</span>
+              <span class="en mono" style="font-size:12px;">${ex[1]}</span>
+            </div>
+            <div style="font-size:12px; color:var(--inkSoft); font-weight:600; margin:-4px 0 10px 40px;">${ex[2]}</div>
+          `).join('')}
+        </div>
+        <div style="font-weight:800; font-size:15px; margin-top:14px; margin-bottom:8px;">📝 Practice Time! (type the missing word)</div>
+        <div id="practice-list"></div>
+      `;
+
+      const pracEl = document.getElementById('practice-list');
+      lesson.practice.forEach((item, i) => {
+        const ans = state.practiceAnswers[i] || '';
+        const status = item._checked ? (ans.trim() === item.a ? 'correct' : 'wrong') : '';
+        const div = document.createElement('div');
+        div.className = 'practice-item';
+        div.innerHTML = `
+          <div class="prompt">${item.p.replace('___', `<input type="text" value="${ans}" data-idx="${i}" class="${status}" placeholder="...">`)}</div>
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <button type="button" class="btn-primary" data-check="${i}">Check</button>
+            <span style="font-size:13px; color:${status==='correct'?'var(--good)':status==='wrong'?'var(--bad)':'var(--inkSoft)'}; font-weight:700;">
+              ${status==='correct'?'👍🏿 Correct!':status==='wrong'?`Answer: ${item.a}`:'Type it in!'}
+            </span>
+          </div>`;
+        pracEl.appendChild(div);
+      });
+
+      pracEl.querySelectorAll('input').forEach(inp => {
+        inp.oninput = (e) => { state.practiceAnswers[e.target.dataset.idx] = e.target.value; };
+      });
+      pracEl.querySelectorAll('[data-check]').forEach(btn => {
+        btn.onclick = () => {
+          const idx = parseInt(btn.dataset.check);
+          GRAMMAR[state.grammarIdx].practice[idx]._checked = true;
+          const ans = state.practiceAnswers[idx] || '';
+          if (ans.trim() === GRAMMAR[state.grammarIdx].practice[idx].a) { state.points += 10; state.streak++; }
+          else { state.streak = 0; }
+          render();
+        };
+      });
+    }
+
+    function renderListening(el) {
+      el.innerHTML = `<div class="pills" id="listen-pills"></div><div id="listen-content"></div>`;
+      renderPills('listen-pills', state.topic, (id) => { state.topic = id; render(); });
+
+      const data = LISTENING[state.topic];
+      if (!data) return;
+
+      const sentences = data.text.split(/(?<=[。！？])/);
+      document.getElementById('listen-content').innerHTML = `
+        <div class="panel">
+          <div style="display:flex; justify-content:space-between; margin-bottom:12px;">
+            <button type="button" class="btn-primary" id="btn-play-all">🔊 Play Story</button>
+            <span style="font-size:22px;">${data.emoji}</span>
+          </div>
+          ${sentences.filter(s => s.trim()).map(s => `
+            <div class="listen-sentence">
+              <button type="button" class="icon-btn" onclick="speak('${s.replace(/'/g, "\\'")}')">🔊</button>
+              <span class="serif">${s}</span>
+            </div>`).join('')}
+          <div style="background:var(--bg); border-radius:12px; padding:12px; font-size:13px; color:var(--inkSoft); line-height:1.5; margin-top:8px; font-weight:600;">
+            ${data.trans}
+          </div>
+        </div>
+        <div style="font-weight:800; font-size:15px; margin-top:14px; margin-bottom:8px;">🧠 Quiz!</div>
+        <div class="panel">
+          ${data.q.map((q, qi) => `
+            <div style="margin-bottom:8px;">
+              <div style="font-weight:700; margin-bottom:8px; font-size:14px;">${q.q}</div>
+              ${q.opts.map((opt, oi) => `
+                <button type="button" class="pill" style="display:block; width:100%; text-align:left; margin-bottom:6px; ${q._answered !== undefined ? (oi === q.a ? 'border-color:var(--good); background:var(--goodSoft); color:var(--good);' : (q._answered === oi ? 'border-color:var(--bad); background:var(--badSoft); color:var(--bad);' : '')) : ''}" data-q="${qi}" data-o="${oi}">${opt}</button>
+              `).join('')}
+            </div>`).join('')}
+        </div>
+      `;
+
+      document.getElementById('btn-play-all').onclick = () => speak(data.text, 0.75);
+      document.querySelectorAll('[data-q]').forEach(btn => {
+        btn.onclick = () => {
+          const qi = parseInt(btn.dataset.q);
+          const oi = parseInt(btn.dataset.o);
+          LISTENING[state.topic].q[qi]._answered = oi;
+          if (oi === LISTENING[state.topic].q[qi].a) { state.points += 10; state.streak++; } else { state.streak = 0; }
+          render();
+        };
+      });
+    }
+
+    function renderTalk(el) {
+      el.innerHTML = `<div class="pills" id="talk-pills"></div><div id="talk-content"></div>`;
+      renderPills('talk-pills', state.topic, (id) => { state.topic = id; render(); });
+
+      const data = STORIES[state.topic];
+      if (!data) return;
+
+      document.getElementById('talk-content').innerHTML = `
+        <div class="panel">
+          <div style="font-weight:800; margin-bottom:14px; font-size:15px;">📖 Read Along! Tap a bubble to hear it 🔊</div>
+          <div style="display:flex; flex-direction:column;">
+            ${data.map((line, i) => `
+              <div style="display:flex; flex-direction:column; gap:4px; margin-bottom:10px; ${i % 2 === 0 ? 'align-items:flex-start' : 'align-items:flex-end'}">
+                <div class="dialogue-bubble zh" data-line="${i}" style="cursor:pointer;">
+                  <span class="serif" style="font-size:17px;">${line.zh}</span>
+                </div>
+                <div style="font-size:12px; color:var(--inkSoft); font-weight:600; max-width:85%; ${i % 2 === 0 ? '' : 'text-align:right;'}">${line.en}</div>
+              </div>`).join('')}
+          </div>
+          <button type="button" class="btn-green" id="btn-play-story" style="width:100%; margin-top:8px;">🔊 Play Whole Story</button>
+        </div>
+      `;
+
+      document.querySelectorAll('[data-line]').forEach(b => {
+        b.onclick = () => speak(data[parseInt(b.dataset.line)].zh);
+      });
+      document.getElementById('btn-play-story').onclick = () => speak(data.map(l => l.zh).join(''), 0.75);
+    }
+
+    function renderPlay(el) {
+      el.innerHTML = `
+        <div class="pills" id="play-pills"></div>
+        <div class="pills" id="game-pills" style="margin-top:2px;">
+          <button type="button" class="pill ${state.gameMode==='match'?'active':''}" data-mode="match">🃏 Match</button>
+          <button type="button" class="pill ${state.gameMode==='type'?'active':''}" data-mode="type">⌨️ Type</button>
+          <button type="button" class="pill ${state.gameMode==='ear'?'active':''}" data-mode="ear">👂🏿👂🏿 Hear &amp; Pick</button>
+        </div>
+        <div id="game-area"></div>
+      `;
+      renderPills('play-pills', state.topic, (id) => { state.topic = id; resetGames(); render(); });
+      document.querySelectorAll('#game-pills .pill').forEach(b => {
+        b.onclick = () => { state.gameMode = b.dataset.mode; resetGames(); render(); };
+      });
+
+      if (state.gameMode === 'match') renderMatchGame();
+      else if (state.gameMode === 'type') renderTypeGame();
+      else renderEarGame();
+    }
+
+    function resetGames() {
+      state.matchCards = []; state.matchFlipped = []; state.matchMatches = 0; state.matchLocked = false;
+      state.typeDeck = []; state.typeIdx = 0; state.typeScore = 0;
+      state.earWord = null; state.earOpts = []; state.earLocked = false; state.earDone = false;
+    }
+
+    function renderMatchGame() {
+      const area = document.getElementById('game-area');
+      if (state.matchCards.length === 0) initMatchGame();
+      area.innerHTML = `
+        <div class="panel" style="text-align:center;">
+          <h3>🃏 Matching Game</h3>
+          <p style="color:var(--inkSoft); font-size:13px;">Match the Hanzi to its picture!</p>
+          <div style="font-size:15px; font-weight:800; margin-top:6px;">Matches: <span id="match-score">${state.matchMatches}</span> / 4</div>
+        </div>
+        <div class="match-grid" id="match-grid"></div>
+        <div style="text-align:center; margin-top:14px;">
+          <button type="button" class="btn-primary" id="btn-reset-match">🔄 New Game</button>
+        </div>`;
+      renderMatchGrid();
+      document.getElementById('btn-reset-match').onclick = () => { resetGames(); renderMatchGame(); };
+    }
+
+    function initMatchGame() {
+      const scope = DECK.filter(c => c.topic === state.topic);
+      const selected = shuffle(scope).slice(0, 4);
+      let cards = [];
+      selected.forEach(c => {
+        cards.push({ id:c.id, type:'hanzi', val:c.h, uid:`${c.id}-h` });
+        cards.push({ id:c.id, type:'img', val:c.img, emoji:c.emoji, uid:`${c.id}-i` });
+      });
+      state.matchCards = shuffle(cards);
+    }
+
+    function renderMatchGrid() {
+      const grid = document.getElementById('match-grid');
+      if (!grid) return;
+      document.getElementById('match-score').innerText = state.matchMatches;
+      grid.innerHTML = state.matchCards.map(c => {
+        const isFlipped = state.matchFlipped.includes(c.uid);
+        const isMatched = c.matched;
+        const face = c.type === 'hanzi'
+          ? `<div class="hanzi serif">${c.val}</div>`
+          : (c.val
+            ? `<img src="${c.val}" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><div class="mc-emoji" style="display:none;">${c.emoji}</div>`
+            : `<div class="mc-emoji">${c.emoji}</div>`);
+        return `<div class="match-card ${isFlipped ? 'flipped' : ''} ${isMatched ? 'matched' : ''}" data-uid="${c.uid}">${isFlipped || isMatched ? face : '❓'}</div>`;
+      }).join('');
+      grid.querySelectorAll('.match-card').forEach(card => {
+        card.onclick = () => handleMatchClick(card.dataset.uid);
+      });
+    }
+
+    function handleMatchClick(uid) {
+      if (state.matchLocked) return;
+      const card = state.matchCards.find(c => c.uid === uid);
+      if (!card || card.matched || state.matchFlipped.includes(uid)) return;
+
+      state.matchFlipped.push(uid);
+      renderMatchGrid();
+
+      if (state.matchFlipped.length === 2) {
+        state.matchLocked = true;
+        const [c1, c2] = state.matchFlipped.map(id => state.matchCards.find(c => c.uid === id));
+        if (c1.id === c2.id && c1.type !== c2.type) {
+          c1.matched = true; c2.matched = true;
+          state.matchMatches++;
+          state.points += 20; state.streak++;
+          const word = DECK.find(d => d.id === c1.id);
+          if (word) speak(word.h);
+          save();
+          state.matchFlipped = []; state.matchLocked = false;
+          setTimeout(renderMatchGrid, 400);
+          if (state.matchMatches === 4) {
+            state.points += 80; save();
+            setTimeout(() => { showToast('🎉 You won! +80 Bonus Stars!'); }, 300);
+          }
+        } else {
+          setTimeout(() => { state.matchFlipped = []; state.matchLocked = false; renderMatchGrid(); }, 900);
+        }
+      }
+    }
+
+    function renderTypeGame() {
+      const area = document.getElementById('game-area');
+      if (state.typeDeck.length === 0) {
+        const scope = DECK.filter(c => c.topic === state.topic);
+        state.typeDeck = shuffle(scope).slice(0, 5);
+        state.typeIdx = 0; state.typeScore = 0;
+      }
+      if (state.typeIdx >= state.typeDeck.length) {
+        area.innerHTML = `
+          <div class="panel" style="text-align:center; padding:28px;">
+            <div style="font-size:44px;">🏆</div>
+            <h3>Round Complete!</h3>
+            <p style="color:var(--inkSoft); font-weight:700; margin:8px 0;">You typed ${state.typeScore} / ${state.typeDeck.length} correctly!</p>
+            <button type="button" class="btn-primary" id="btn-again">🔄 Play Again</button>
+          </div>`;
+        document.getElementById('btn-again').onclick = () => { resetGames(); renderTypeGame(); };
+        return;
+      }
+      const card = state.typeDeck[state.typeIdx];
+      area.innerHTML = `
+        <div class="panel" style="text-align:center;">
+          <h3>⌨️ Type the Characters</h3>
+          <div class="game-prompt">Word ${state.typeIdx + 1} of ${state.typeDeck.length} · Score: ${state.typeScore}</div>
+          <div style="font-size:38px; margin:12px 0 4px;">${card.emoji}</div>
+          <div class="game-big mono">${colorize(card.p)}</div>
+          <div class="game-prompt">English: <b>${card.e}</b></div>
+          <input type="text" class="type-input" id="type-answer" placeholder="type Chinese here" autocomplete="off">
+          <div id="type-feedback" style="min-height:24px; margin-top:8px; font-weight:800;"></div>
+          <button type="button" class="btn-green" id="btn-type-check" style="width:100%;">Check ✓</button>
+        </div>`;
+      const input = document.getElementById('type-answer');
+      const check = () => {
+        const val = input.value.replace(/\s+/g, '');
+        const fb = document.getElementById('type-feedback');
+        if (val === card.h) {
+          input.classList.add('correct');
+          fb.style.color = 'var(--good)';
+          fb.innerHTML = `👍🏿 Correct! ${card.h} = ${card.e}`;
+          state.typeScore++; state.points += 10; state.streak++; save();
+          speak(card.h);
+          setTimeout(() => { state.typeIdx++; renderTypeGame(); }, 1100);
+        } else {
+          input.classList.add('wrong');
+          fb.style.color = 'var(--bad)';
+          fb.innerHTML = `💡 Answer: <b class="serif">${card.h}</b>`;
+          state.streak = 0; save();
+          document.getElementById('btn-type-check').innerText = 'Next ➡️';
+          document.getElementById('btn-type-check').onclick = () => { state.typeIdx++; renderTypeGame(); };
+        }
+      };
+      document.getElementById('btn-type-check').onclick = check;
+      input.onkeydown = (e) => { if (e.key === 'Enter') check(); };
+    }
+
+    function renderEarGame() {
+      const area = document.getElementById('game-area');
+      if (!state.earWord || state.earDone) {
+        const scope = DECK.filter(c => c.topic === state.topic);
+        state.earWord = scope[Math.floor(Math.random() * scope.length)];
+        state.earOpts = shuffle([state.earWord, ...shuffle(scope.filter(c => c.id !== state.earWord.id)).slice(0, 3)]);
+        state.earLocked = false; state.earDone = false;
+      }
+      const card = state.earWord;
+      area.innerHTML = `
+        <div class="panel" style="text-align:center;">
+          <h3>👂🏿👂🏿 Hear &amp; Pick</h3>
+          <div class="game-prompt">Listen carefully... which characters did you hear?</div>
+          <button type="button" class="btn-primary" id="btn-hear" style="font-size:16px; padding:12px 24px; margin:12px 0;">🔊 Play Word</button>
+          <div id="ear-opts">
+            ${state.earOpts.map((o, i) => `<button type="button" class="ear-opt serif" data-o="${i}">${o.h}</button>`).join('')}
+          </div>
+          <div id="ear-feedback" style="min-height:24px; font-weight:800;"></div>
+          <button type="button" class="btn-primary" id="btn-ear-next" style="display:none; width:100%;">Next ➡️</button>
+        </div>`;
+      document.getElementById('btn-hear').onclick = () => speak(card.h);
+      setTimeout(() => speak(card.h), 300);
+      document.querySelectorAll('#ear-opts .ear-opt').forEach(b => {
+        b.onclick = () => {
+          if (state.earLocked) return;
+          state.earLocked = true;
+          const oi = parseInt(b.dataset.o);
+          const picked = state.earOpts[oi];
+          document.querySelectorAll('#ear-opts .ear-opt').forEach((x, xi) => {
+            if (state.earOpts[xi].id === card.id) x.classList.add('ok');
+          });
+          const fb = document.getElementById('ear-feedback');
+          if (picked.id === card.id) {
+            state.points += 10; state.streak++; save();
+            fb.style.color = 'var(--good)';
+            fb.innerHTML = `✅ ${card.h} · ${colorize(card.p)} = ${card.e}`;
+          } else {
+            b.classList.add('no');
+            state.streak = 0; save();
+            fb.style.color = 'var(--bad)';
+            fb.innerHTML = `💡 It was <b class="serif">${card.h}</b> ${colorize(card.p)} = ${card.e}`;
+          }
+          document.getElementById('btn-ear-next').style.display = 'block';
+        };
+      });
+      document.getElementById('btn-ear-next').onclick = () => { state.earDone = true; renderEarGame(); };
+    }
+
+    function renderProgress(el) {
+      const total = DECK.length;
+      const learned = Object.keys(state.srs).filter(k => DECK.some(d => d.id === k)).length;
+      const pct = Math.round((learned / total) * 100);
+      const mastered = Object.keys(state.srs).filter(k => state.srs[k].reps >= 3 && DECK.some(d => d.id === k)).length;
+
+      el.innerHTML = `
+        <div class="panel">
+          <h3>📊 Your Progress</h3>
+          <div style="font-size:13px; color:var(--inkSoft); font-weight:700;">Words Mastered</div>
+          <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:${pct}%"></div></div>
+          <div style="text-align:right; font-size:12px; font-weight:700; color:var(--accent);">${learned} / ${total} (${pct}%)</div>
+          <div class="stat-grid">
+            <div class="stat-box"><div class="num">${state.points}</div><div class="label">Total Stars ⭐</div></div>
+            <div class="stat-box"><div class="num">${state.streak}</div><div class="label">Current Streak 🔥</div></div>
+            <div class="stat-box"><div class="num">${learned}</div><div class="label">Words Seen 🃏</div></div>
+            <div class="stat-box"><div class="num">${mastered}</div><div class="label">Words Mastered 🏆</div></div>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>🏆 Milestones</h3>
+          <ul style="list-style:none; display:flex; flex-direction:column; gap:8px; margin-top:8px;">
+            <li style="font-size:13px; font-weight:700; color:${state.points>=100?'var(--good)':'var(--inkSoft)'}">${state.points>=100?'✅':'⬜'} 100 Stars — Rookie Learner</li>
+            <li style="font-size:13px; font-weight:700; color:${state.points>=500?'var(--good)':'var(--inkSoft)'}">${state.points>=500?'✅':'⬜'} 500 Stars — Word Wizard</li>
+            <li style="font-size:13px; font-weight:700; color:${learned>=25?'var(--good)':'var(--inkSoft)'}">${learned>=25?'✅':'⬜'} 25 Words Seen — Rising Star</li>
+            <li style="font-size:13px; font-weight:700; color:${mastered>=15?'var(--good)':'var(--inkSoft)'}">${mastered>=15?'✅':'⬜'} 15 Words Mastered — HSK 1 Hero</li>
+          </ul>
+        </div>
+        <div class="panel" style="background:linear-gradient(135deg,#FFF3E0,#FFE3E3); border-color:var(--amber);">
+          <h3>⭐ Shūshu Pro — March 2027</h3>
+          <p style="font-size:13px; color:var(--inkSoft); font-weight:600; line-height:1.5; margin-bottom:10px;">
+            Unlock HSK 2–3 sample levels immediately when you prepay $5 for March 2027 Pro!
+          </p>
+          <a href="#reserve-pro" class="btn-primary" style="display:inline-block; text-decoration:none; text-align:center;">Reserve Pro · $5 →</a>
+        </div>
+      `;
+    }
+
+    document.getElementById('tabs').addEventListener('click', (e) => {
+      const tab = e.target.closest('.tab');
+      if (tab && tab.dataset.tab) { state.tab = tab.dataset.tab; render(); }
+    });
+
+    if ('speechSynthesis' in window) {
+      speechSynthesis.getVoices();
+      speechSynthesis.onvoiceschanged = () => speechSynthesis.getVoices();
+    }
+
+    render();
+
+    // Load Cloudflare Web Analytics only when hosted on a live http/https origin
+    // (Prevents relative '/cdn-cgi/rum?' XHR errors in sandboxed iframes/blob previews)
+    if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+      const cfScript = document.createElement('script');
+      cfScript.type = 'module';
+      cfScript.src = 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092';
+      cfScript.integrity = 'sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==';
+      cfScript.crossOrigin = 'anonymous';
+      cfScript.setAttribute('data-cf-beacon', '{"version":"2024.11.0","token":"4655f3c58dd6497fb7ddb85b68480db7","spa":2}');
+      document.body.appendChild(cfScript);
+    }
+  </script>
+</body>
+</html>
