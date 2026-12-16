@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Up Up Uncle Study</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+SC:wght@400;700;900&display=swap');
+  
+  :root {
+    --bg: #FFF9F0; --panel: #FFFFFF; --ink: #2D3142; --inkSoft: #6B7280;
+    --line: #E5E7EB; --accent: #FF6B6B; --accentSoft: #FFE3E3;
+    --good: #10B981; --goodSoft: #D1FAE5; --bad: #EF4444; --badSoft: #FEE2E2;
+    --amber: #F59E0B; --blue: #3B82F6;
+    --tone1: #EF4444; --tone2: #10B981; --tone3: #3B82F6; --tone4: #8B5CF6; --tone5: #9CA3AF;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  
+  /* MOBILE FIXES: Prevent 300ms delay, remove tap highlights, prevent auto-zoom on inputs */
+  html { -webkit-text-size-adjust: 100%; touch-action: manipulation; }
+  body { font-family: 'Nunito', system-ui, sans-serif; background: var(--bg); color: var(--ink); min-height: 100vh; display: flex; justify-content: center; }
+  
+  .serif { font-family: 'Noto Sans SC', system-ui, sans-serif; }
+  .mono { font-family: 'IBM Plex Mono', monospace; }
+  
+  button {
+    font-family: inherit; cursor: pointer; border: none; background: none;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    user-select: none;
+  }
+  
+  .app { width: 100%; max-width: 480px; background: var(--bg); display: flex; flex-direction: column; min-height: 100vh; position: relative; }
+  
+  /* Header & Stats */
+  .header { padding: 16px 20px 0; display: flex; justify-content: space-between; align-items: center; }
+  .logo { font-size: 24px; font-weight: 900; color: var(--accent); }
+  .logo span { color: var(--ink); }
+  .stats { display: flex; gap: 12px; font-weight: 800; font-size: 16px; }
+  .stat { display: flex; align-items: center; gap: 4px; background: var(--panel); padding: 6px 12px; border-radius: 99px; border: 2px solid var(--line); box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+  .stat.fire { border-color: var(--accent); color: var(--accent); }
+  .stat.star { border-color: var(--amber); color: var(--amber); }
+
+  .subhead { padding: 4px 20px 12px; font-size: 13px; color: var(--inkSoft); font-weight: 600; }
+
+  /* Tabs */
+  .tabs { display: flex; background: var(--panel); border-bottom: 2px solid var(--line); padding: 0 12px; gap: 4px; }
+  .tab { flex: 1; padding: 12px 4px; text-align: center; font-size: 13px; font-weight: 800; color: var(--inkSoft); border-bottom: 3px solid transparent; transition: all 0.2s; }
+  .tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+  .tab-icon { font-size: 20px; display: block; margin-bottom: 2px; }
+
+  .content { flex: 1; padding: 16px; display: flex; flex-direction: column; gap: 16px; }
+  
+  /* Pills */
+  .pills { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; -webkit-overflow-scrolling: touch; }
+  .pills::-webkit-scrollbar { display: none; }
+  .pill { padding: 8px 16px; border-radius: 99px; font-size: 13px; font-weight: 800; border: 2px solid var(--line); color: var(--inkSoft); white-space: nowrap; background: var(--panel); transition: all 0.2s; }
+  .pill.active { border-color: var(--accent); background: var(--accent); color: #fff; box-shadow: 0 4px 6px rgba(255,107,107,0.2); }
+
+  /* Flashcard */
+  .card-scene { perspective: 1200px; width: 100%; max-width: 340px; margin: 0 auto; cursor: pointer; height: 260px; touch-action: manipulation; }
+  .card-inner { position: relative; width: 100%; height: 100%; transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); transform-style: preserve-3d; }
+  .card-inner.flipped { transform: rotateY(180deg); }
+  .card-face { position: absolute; inset: 0; backface-visibility: hidden; border-radius: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; text-align: center; box-shadow: 0 8px 16px rgba(0,0,0,0.08); border: 3px solid var(--line); }
+  .card-front { background: #FFF; }
+  .card-back { background: var(--accentSoft); border-color: var(--accent); transform: rotateY(180deg); gap: 4px; }
+  
+  .hanzi-front { font-size: 64px; font-weight: 900; color: var(--ink); }
+  .hanzi-back { font-size: 42px; font-weight: 900; color: var(--accent); }
+  .emoji-back { font-size: 48px; margin-bottom: 4px; }
+  .pinyin-text { font-size: 20px; font-weight: 700; }
+  .english-text { font-size: 16px; color: var(--inkSoft); font-weight: 700; }
+  
+  .tone1 { color: var(--tone1); } .tone2 { color: var(--tone2); }
+  .tone3 { color: var(--tone3); } .tone4 { color: var(--tone4); } .tone5 { color: var(--tone5); }
+
+  .rate-btns { display: flex; gap: 8px; justify-content: center; margin-top: 16px; }
+  .rate-btn { flex: 1; padding: 12px 4px; border-radius: 12px; font-weight: 800; font-size: 14px; border: 2px solid; transition: transform 0.1s; }
+  .rate-btn:active { transform: scale(0.95); }
+
+  /* Panels */
+  .panel { background: var(--panel); border: 2px solid var(--line); border-radius: 16px; padding: 16px; box-shadow: 0 4px 6px rgba(0,0,0,0.02); }
+  .panel h3 { font-size: 20px; font-weight: 900; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+  .panel .summary { font-size: 14px; color: var(--inkSoft); margin-bottom: 12px; line-height: 1.5; font-weight: 600; }
+  .panel ul { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+  .panel li { font-size: 14px; line-height: 1.5; padding-left: 20px; position: relative; font-weight: 600; }
+  .panel li::before { content: '✨'; position: absolute; left: 0; }
+  
+  .example-row { font-size: 15px; background: var(--bg); border: 2px solid var(--line); border-radius: 12px; padding: 12px; margin-bottom: 8px; display: flex; align-items: center; gap: 10px; font-weight: 700; }
+  .example-row .zh { color: var(--accent); }
+  .example-row .en { color: var(--inkSoft); font-weight: 600; }
+  
+  .practice-item { border: 2px solid var(--line); background: var(--panel); border-radius: 12px; padding: 16px; margin-bottom: 12px; }
+  .practice-item .prompt { font-size: 16px; margin-bottom: 12px; line-height: 1.6; font-weight: 700; }
+  /* MOBILE FIX: 16px font prevents iOS auto-zoom when typing */
+  .practice-item input { border: none; border-bottom: 3px solid var(--inkSoft); background: transparent; text-align: center; font-size: 16px; font-weight: 800; width: 80px; padding: 0 4px; color: var(--ink); font-family: 'Noto Sans SC', sans-serif; }
+  .practice-item input.correct { border-bottom-color: var(--good); color: var(--good); }
+  .practice-item input.wrong { border-bottom-color: var(--bad); color: var(--bad); }
+  .btn-primary { background: var(--accent); color: #fff; border-radius: 10px; padding: 10px 20px; font-size: 14px; font-weight: 800; box-shadow: 0 4px 0 #e04e4e; transition: all 0.1s; }
+  .btn-primary:active { transform: translateY(2px); box-shadow: 0 2px 0 #e04e4e; }
+
+  /* Listening */
+  .listen-sentence { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; font-size: 18px; font-weight: 700; background: var(--bg); padding: 12px; border-radius: 12px; }
+  
+  /* Talk/Story */
+  .dialogue-bubble { padding: 12px 16px; border-radius: 18px; margin-bottom: 10px; max-width: 85%; font-size: 15px; font-weight: 700; line-height: 1.4; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+  .dialogue-bubble.zh { background: var(--accentSoft); border: 2px solid var(--accent); align-self: flex-start; color: var(--accent); }
+  .dialogue-bubble.en { background: #fff; border: 2px solid var(--line); align-self: flex-end; color: var(--inkSoft); }
+  .dialogue-container { display: flex; flex-direction: column; gap: 4px; }
+
+  .icon-btn { color: var(--accent); font-size: 20px; }
+</style>
+</head>
+<body>
+
+<div class="app" id="app">
+  <div class="header">
+    <div class="logo">Brush<span>up</span> 🐼</div>
+    <div class="stats">
+      <div class="stat star">⭐ <span id="pts">0</span></div>
+      <div class="stat fire">🔥 <span id="str">0</span></div>
+    </div>
+  </div>
+  <div class="subhead">Mandarin for Beginners · Simplified · Mainland Audio</div>
+
+  <div class="tabs" id="tabs">
+    <button type="button" class="tab active" data-tab="vocab"><span class="tab-icon">🃏</span>Words</button>
+    <button type="button" class="tab" data-tab="grammar"><span class="tab-icon">🧩</span>Grammar</button>
+    <button type="button" class="tab" data-tab="listening"><span class="tab-icon">🎧</span>Listen</button>
+    <button type="button" class="tab" data-tab="talk"><span class="tab-icon">💬</span>Stories</button>
+  </div>
+
+  <div class="content" id="content"></div>
+</div>
+
+<script>
+// ============================================================
+// DATA
+// ============================================================
+const TOPICS = [
+  { id: "animals", label: "🐾 Animals" },
+  { id: "food", label: "🍎 Food" },
+  { id: "family", label: "👨🏾‍👩🏾‍👧🏾 Family" },
+  { id: "numbers", label: "🔢 Numbers" }
+];
+
+const VOCAB = {
+  animals: [
+    { h: "猫", p: "māo", e: "cat", emoji: "🐱" },
+    { h: "狗", p: "gǒu", e: "dog", emoji: "🐶" },
+    { h: "熊猫", p: "xióng māo", e: "panda", emoji: "🐼" },
+    { h: "老虎", p: "lǎo hǔ", e: "tiger", emoji: "🐯" },
+    { h: "大象", p: "dà xiàng", e: "elephant", emoji: "🐘" },
+    { h: "猴子", p: "hóu zi", e: "monkey", emoji: "🐒" },
+    { h: "鸟", p: "niǎo", e: "bird", emoji: "🐦" },
+    { h: "鱼", p: "yú", e: "fish", emoji: "🐟" }
+  ],
+  food: [
+    { h: "苹果", p: "píng guǒ", e: "apple", emoji: "🍎" },
+    { h: "香蕉", p: "xiāng jiāo", e: "banana", emoji: "🍌" },
+    { h: "米饭", p: "mǐ fàn", e: "rice", emoji: "🍚" },
+    { h: "面条", p: "miàn tiáo", e: "noodles", emoji: "🍜" },
+    { h: "饺子", p: "jiǎo zi", e: "dumpling", emoji: "🥟" },
+    { h: "西瓜", p: "xī guā", e: "watermelon", emoji: "🍉" },
+    { h: "牛奶", p: "niú nǎi", e: "milk", emoji: "🥛" },
+    { h: "水", p: "shuǐ", e: "water", emoji: "💧" }
+  ],
+  family: [
+    { h: "妈妈", p: "mā ma", e: "mom", emoji: "👩🏾" },
+    { h: "爸爸", p: "bà ba", e: "dad", emoji: "👨🏾" },
+    { h: "姐姐", p: "jiě jie", e: "older sister", emoji: "👧🏾" },
+    { h: "哥哥", p: "gē ge", e: "older brother", emoji: "👦🏾" },
+    { h: "弟弟", p: "dì di", e: "younger brother", emoji: "👶🏾" },
+    { h: "妹妹", p: "mèi mei", e: "younger sister", emoji: "👧🏾" },
+    { h: "奶奶", p: "nǎi nai", e: "grandma", emoji: "👵🏾" },
+    { h: "爷爷", p: "yé ye", e: "grandpa", emoji: "👴🏾" }
+  ],
+  numbers: [
+    { h: "一", p: "yī", e: "one", emoji: "1️⃣" },
+    { h: "二", p: "èr", e: "two", emoji: "2️⃣" },
+    { h: "三", p: "sān", e: "three", emoji: "3️⃣" },
+    { h: "四", p: "sì", e: "four", emoji: "4️⃣" },
+    { h: "五", p: "wǔ", e: "five", emoji: "5️⃣" },
+    { h: "六", p: "liù", e: "six", emoji: "6️⃣" },
+    { h: "七", p: "qī", e: "seven", emoji: "7️⃣" },
+    { h: "八", p: "bā", e: "eight", emoji: "8️⃣" },
+    { h: "九", p: "jiǔ", e: "nine", emoji: "9️⃣" },
+    { h: "十", p: "shí", e: "ten", emoji: "🔟" }
+  ]
+};
+
+const GRAMMAR = [
+  { id: "g1", title: "🙋 I am... (是)", summary: "Use 是 (shì) to say who or what you are. It's like the equals sign (=).",
+    points: ["I am = 我是 (wǒ shì)", "You are = 你是 (nǐ shì)", "He/She is = 他/她是 (tā shì)"],
+    examples: [["我是学生。 (Wǒ shì xué shēng.)", "I am a student."], ["他是哥哥。 (Tā shì gē ge.) 👦🏾", "He is older brother."]],
+    practice: [{ p: "我 ___ 学生。 (am)", a: "是" }, { p: "你 ___ 姐姐。 (are)", a: "是" }]
+  },
+  { id: "g2", title: "🎁 I have... (有)", summary: "Use 有 (yǒu) to say you have something. Like a treasure chest!",
+    points: ["I have = 我有 (wǒ yǒu)", "I don't have = 我没有 (wǒ méi yǒu)", "Do you have? = 你有...吗？ (nǐ yǒu... ma?)"],
+    examples: [["我有一只猫。 (Wǒ yǒu yī zhī māo.) 🐱", "I have one cat."], ["你有苹果吗？ (Nǐ yǒu píng guǒ ma?) 🍎", "Do you have an apple?"]],
+    practice: [{ p: "我 ___ 一个苹果。 (have)", a: "有" }, { p: "我 ___ 钱。 (don't have)", a: "没" }]
+  },
+  { id: "g3", title: "❤️ I like... (喜欢)", summary: "Use 喜欢 (xǐ huān) to talk about your favorite things!",
+    points: ["I like = 我喜欢 (wǒ xǐ huān)", "I don't like = 我不喜欢 (wǒ bù xǐ huān)", "Put the thing you like right after!"],
+    examples: [["我喜欢吃米饭。 (Wǒ xǐ huān chī mǐ fàn.) 🍚", "I like to eat rice."], ["他喜欢狗。 (Tā xǐ huān gǒu.) 🐶", "He likes dogs."]],
+    practice: [{ p: "我 ___ 熊猫。 (like)", a: "喜欢" }, { p: "她 ___ 喝水。 (likes)", a: "喜欢" }]
+  },
+  { id: "g4", title: "🤲 I want... (想 / 要)", summary: "Use 想 (xiǎng) or 要 (yào) when you want something. 想 is a polite wish, 要 is a strong demand.",
+    points: ["I want (polite) = 我想 (wǒ xiǎng)", "I want (strong) = 我要 (wǒ yào)", "I want to eat = 我想吃 (wǒ xiǎng chī)"],
+    examples: [["我想喝水。 (Wǒ xiǎng hē shuǐ.) 💧", "I want to drink water."], ["我要吃饺子！ (Wǒ yào chī jiǎo zi!) 🥟", "I want to eat dumplings!"]],
+    practice: [{ p: "我 ___ 吃面条。 (want to eat)", a: "想" }, { p: "他 ___ 买苹果。 (wants to buy)", a: "要" }]
+  }
+];
+
+const LISTENING = {
+  animals: { text: "我有一只猫和一只狗。猫很小，狗很大。我喜欢熊猫，但是我没有熊猫。", emoji: "🐱🐶🐼", trans: "I have a cat and a dog. The cat is small, the dog is big. I like pandas, but I don't have a panda.", q: [{ q: "What animal do they NOT have?", opts: ["Cat 🐱", "Dog 🐶", "Panda 🐼"], a: 2 }] },
+  food: { text: "今天我很饿。我想吃米饭和面条。我也想吃西瓜。我不喜欢喝牛奶。", emoji: "🍚🍜🍉", trans: "Today I am very hungry. I want to eat rice and noodles. I also want to eat watermelon. I don't like drinking milk.", q: [{ q: "What do they NOT like?", opts: ["Rice 🍚", "Noodles 🍜", "Milk 🥛"], a: 2 }] },
+  family: { text: "这是我的家。这是我的爸爸和妈妈。这是我的哥哥和姐姐。我爱我的家。", emoji: "👨🏾‍👩🏾‍👧🏾", trans: "This is my family. This is my dad and mom. This is my older brother and older sister. I love my family.", q: [{ q: "Who is in the family?", opts: ["Teachers", "Parents & Siblings", "Friends"], a: 1 }] },
+  numbers: { text: "一，二，三，四，五。六，七，八，九，十。我有五个苹果，你有三个香蕉。", emoji: "🔢🍎🍌", trans: "One, two, three, four, five. Six, seven, eight, nine, ten. I have five apples, you have three bananas.", q: [{ q: "How many apples do I have?", opts: ["3", "5", "10"], a: 1 }] }
+};
+
+const TALK = {
+  animals: [
+    { zh: "你好！你喜欢什么动物？ 🐾", en: "Hello! What animal do you like?" },
+    { zh: "我喜欢熊猫！🐼 你呢？", en: "I like pandas! And you?" },
+    { zh: "我喜欢狗。🐶 你有狗吗？", en: "I like dogs. Do you have a dog?" },
+    { zh: "没有，但是我有一只猫。🐱", en: "No, but I have a cat." }
+  ],
+  food: [
+    { zh: "你饿了吗？🍽️", en: "Are you hungry?" },
+    { zh: "是的，我想吃饺子。🥟", en: "Yes, I want to eat dumplings." },
+    { zh: "我也想吃！你喜欢喝水吗？💧", en: "I want to eat too! Do you like drinking water?" },
+    { zh: "喜欢。我不喜欢喝牛奶。🥛❌", en: "Yes. I don't like drinking milk." }
+  ],
+  family: [
+    { zh: "这是你的照片吗？📸", en: "Is this your photo?" },
+    { zh: "是的！这是我的家人。👨🏾‍👩🏾‍👧🏾", en: "Yes! This is my family." },
+    { zh: "这是谁？👦🏾", en: "Who is this?" },
+    { zh: "这是我的哥哥。他很高！📏", en: "This is my older brother. He is very tall!" }
+  ],
+  numbers: [
+    { zh: "你有几个苹果？🍎", en: "How many apples do you have?" },
+    { zh: "我有三个。你呢？3️⃣", en: "I have three. And you?" },
+    { zh: "我有五个！5️⃣", en: "I have five!" },
+    { zh: "哇！我们一共有八个。🤯", en: "Wow! We have eight in total." }
+  ]
+};
+
+// ============================================================
+// STATE & LOGIC
+// ============================================================
+const state = {
+  tab: 'vocab', topic: 'animals',
+  srs: JSON.parse(localStorage.getItem('srs-mandarin-v2') || '{}'),
+  queue: [], qIdx: 0, flipped: false,
+  grammarIdx: 0, practiceAnswers: {},
+  points: parseInt(localStorage.getItem('pts-v2') || '0'),
+  streak: parseInt(localStorage.getItem('str-v2') || '0')
+};
+
+function save() {
+  localStorage.setItem('srs-mandarin-v2', JSON.stringify(state.srs));
+  localStorage.setItem('pts-v2', state.points);
+  localStorage.setItem('str-v2', state.streak);
+  document.getElementById('pts').innerText = state.points;
+  document.getElementById('str').innerText = state.streak;
+}
+
+function buildDeck() {
+  const out = [];
+  TOPICS.forEach(t => (VOCAB[t.id] || []).forEach((v, i) => out.push({ id: `${t.id}-${i}`, topic: t.id, ...v })));
+  return out;
+}
+const DECK = buildDeck();
+
+function reviewCard(cardId, rating) {
+  const DAY = 86400000;
+  const prev = state.srs[cardId] || { ef: 2.5, interval: 0, reps: 0, due: Date.now() };
+  let { ef, interval, reps } = prev;
+  
+  if (rating === 0) { reps = 0; interval = 1; ef = Math.max(1.3, ef - 0.2); state.streak = 0; } 
+  else {
+    if (reps === 0) interval = 1; else if (reps === 1) interval = 3; else interval = Math.max(1, Math.round(interval * ef));
+    reps += 1;
+    if (rating === 1) { ef = Math.max(1.3, ef - 0.15); state.points += 5; }
+    if (rating === 2) { state.points += 10; state.streak += 1; }
+    if (rating === 3) { ef = ef + 0.15; state.points += 15; state.streak += 1; }
+  }
+  state.srs[cardId] = { ef, interval, reps, due: Date.now() + interval * DAY };
+  save();
+}
+
+function buildQueue() {
+  const now = Date.now();
+  const scope = state.topic === 'all' ? DECK : DECK.filter(c => c.topic === state.topic);
+  const due = scope.filter(c => state.srs[c.id] && state.srs[c.id].due <= now);
+  const fresh = scope.filter(c => !state.srs[c.id]).slice(0, 6);
+  return shuffle([...due, ...fresh]);
+}
+function shuffle(a) { for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+
+// ============================================================
+// TONE COLORIZER & TTS
+// ============================================================
+const toneMarks = {'ā':1,'á':2,'ǎ':3,'à':4,'ē':1,'é':2,'ě':3,'è':4,'ī':1,'í':2,'ǐ':3,'ì':4,'ō':1,'ó':2,'ǒ':3,'ò':4,'ū':1,'ú':2,'ǔ':3,'ù':4,'ǖ':1,'ǘ':2,'ǚ':3,'ǜ':4};
+function colorize(text) {
+  return text.split(' ').map(syl => {
+    let tone = 5;
+    for (let char of syl) { if (toneMarks[char]) { tone = toneMarks[char]; break; } }
+    return `<span class="tone${tone}">${syl}</span>`;
+  }).join(' ');
+}
+
+function speak(text) {
+  if (!('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'zh-CN'; u.rate = 0.8;
+  const voices = speechSynthesis.getVoices();
+  const match = voices.find(v => v.lang === 'zh-CN') || voices.find(v => v.lang.startsWith('zh'));
+  if (match) u.voice = match;
+  speechSynthesis.speak(u);
+}
+
+// ============================================================
+// RENDERING
+// ============================================================
+function render() {
+  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === state.tab));
+  const content = document.getElementById('content');
+  if (state.tab === 'vocab') renderVocab(content);
+  else if (state.tab === 'grammar') renderGrammar(content);
+  else if (state.tab === 'listening') renderListening(content);
+  else if (state.tab === 'talk') renderTalk(content);
+  save();
+}
+
+function renderPills(containerId, activeId, onClick, showAll = false) {
+  const el = document.getElementById(containerId);
+  el.innerHTML = '';
+  const topics = showAll ? [{id:'all', label:'🎲 Mix'}, ...TOPICS] : TOPICS;
+  topics.forEach(t => {
+    const btn = document.createElement('button');
+    btn.type = 'button'; // MOBILE FIX
+    btn.className = `pill ${t.id === activeId ? 'active' : ''}`;
+    btn.innerHTML = t.label;
+    btn.onclick = () => onClick(t.id);
+    el.appendChild(btn);
+  });
+}
+
+function renderVocab(el) {
+  if (state.queue.length === 0 || state.qIdx >= state.queue.length) {
+    state.queue = buildQueue(); state.qIdx = 0;
+  }
+  el.innerHTML = `<div class="pills" id="vocab-pills"></div><div id="vocab-card"></div>`;
+  renderPills('vocab-pills', state.topic, (id) => { state.topic = id; state.queue = buildQueue(); state.qIdx = 0; render(); }, true);
+  
+  const cardEl = document.getElementById('vocab-card');
+  if (state.queue.length === 0) {
+    cardEl.innerHTML = `<div class="panel" style="text-align:center; padding:40px;"><h3>🎉 All caught up!</h3><p style="color:var(--inkSoft)">Come back tomorrow for more words!</p></div>`;
+    return;
+  }
+
+  const card = state.queue[state.qIdx];
+  cardEl.innerHTML = `
+    <div class="card-scene" id="flashcard">
+      <div class="card-inner ${state.flipped ? 'flipped' : ''}">
+        <div class="card-face card-front">
+          <div class="hanzi-front serif">${card.h}</div>
+          <div style="position:absolute; bottom:16px; font-size:12px; color:var(--inkSoft); font-weight:700;">Tap to flip! 👆</div>
+        </div>
+        <div class="card-face card-back">
+          <div class="emoji-back">${card.emoji}</div>
+          <div class="hanzi-back serif">${card.h}</div>
+          <div class="pinyin-text mono">${colorize(card.p)}</div>
+          <div class="english-text">${card.e}</div>
+        </div>
+      </div>
+    </div>
+    ${state.flipped ? `
+      <div class="rate-btns">
+        <button type="button" class="rate-btn" style="background:var(--badSoft); border-color:var(--bad); color:var(--bad);" data-rate="0">😣 Again</button>
+        <button type="button" class="rate-btn" style="background:#FEF3C7; border-color:var(--amber); color:var(--amber);" data-rate="1">🤔 Hard</button>
+        <button type="button" class="rate-btn" style="background:var(--goodSoft); border-color:var(--good); color:var(--good);" data-rate="2">😊 Good</button>
+        <button type="button" class="rate-btn" style="background:var(--accentSoft); border-color:var(--accent); color:var(--accent);" data-rate="3">🤩 Easy</button>
+      </div>
+    ` : ''}
+  `;
+
+  document.getElementById('flashcard').onclick = (e) => {
+    if (e.target.closest('button')) return;
+    state.flipped = !state.flipped; 
+    if(state.flipped) speak(card.h);
+    render();
+  };
+  
+  cardEl.querySelectorAll('.rate-btn').forEach(btn => {
+    btn.onclick = () => {
+      reviewCard(card.id, parseInt(btn.dataset.rate));
+      state.flipped = false; state.qIdx++;
+      render();
+    };
+  });
+}
+
+function renderGrammar(el) {
+  el.innerHTML = `<div id="gram-content"></div>`;
+  
+  const contentEl = document.getElementById('gram-content');
+  const lesson = GRAMMAR[state.grammarIdx];
+  
+  contentEl.innerHTML = `
+    <div class="pills" id="gram-lessons"></div>
+    <div id="gram-lesson-panel"></div>
+  `;
+  
+  const lessonsEl = document.getElementById('gram-lessons');
+  GRAMMAR.forEach((g, i) => {
+    const btn = document.createElement('button');
+    btn.type = 'button'; // MOBILE FIX
+    btn.className = `pill ${i === state.grammarIdx ? 'active' : ''}`;
+    btn.innerHTML = g.title;
+    btn.onclick = () => { state.grammarIdx = i; state.practiceAnswers = {}; render(); };
+    lessonsEl.appendChild(btn);
+  });
+  
+  const panelEl = document.getElementById('gram-lesson-panel');
+  panelEl.innerHTML = `
+    <div class="panel">
+      <h3>${lesson.title}</h3>
+      <div class="summary">${lesson.summary}</div>
+      <ul>${lesson.points.map(p => `<li>${p}</li>`).join('')}</ul>
+      ${lesson.examples.map(ex => `
+        <div class="example-row">
+          <button type="button" class="icon-btn" onclick="speak('${ex[0].split(' (')[0]}')">🔊</button>
+          <span class="zh serif">${ex[0].split(' (')[0]}</span>
+          <span class="en">— ${ex[1]}</span>
+        </div>
+      `).join('')}
+    </div>
+    <div style="font-weight:800; font-size:16px; margin-top:16px; margin-bottom:8px;">📝 Practice Time!</div>
+    <div id="practice-list"></div>
+  `;
+
+  const pracEl = document.getElementById('practice-list');
+  lesson.practice.forEach((item, i) => {
+    const ans = state.practiceAnswers[i] || '';
+    const status = item._checked ? (ans.trim() === item.a ? 'correct' : 'wrong') : '';
+    const div = document.createElement('div');
+    div.className = 'practice-item';
+    div.innerHTML = `
+      <div class="prompt">${item.p.replace('___', `<input type="text" value="${ans}" data-idx="${i}" class="${status}" placeholder="...">`)}</div>
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <button type="button" class="btn-primary" data-check="${i}">Check</button>
+        <span style="font-size:14px; color:${status==='correct'?'var(--good)':status==='wrong'?'var(--bad)':'var(--inkSoft)'}; font-weight:700;">
+          ${status==='correct'?'✅ Correct!':status==='wrong'?`Answer: ${item.a}`:'Type it in!'}
+        </span>
+      </div>
+    `;
+    pracEl.appendChild(div);
+  });
+
+  pracEl.querySelectorAll('input').forEach(inp => {
+    inp.oninput = (e) => { state.practiceAnswers[e.target.dataset.idx] = e.target.value; };
+  });
+  pracEl.querySelectorAll('[data-check]').forEach(btn => {
+    btn.onclick = () => {
+      const idx = parseInt(btn.dataset.check);
+      GRAMMAR[state.grammarIdx].practice[idx]._checked = true;
+      const ans = state.practiceAnswers[idx] || '';
+      if(ans.trim() === GRAMMAR[state.grammarIdx].practice[idx].a) { state.points += 10; state.streak++; }
+      else { state.streak = 0; }
+      render();
+    };
+  });
+}
+
+function renderListening(el) {
+  el.innerHTML = `<div class="pills" id="listen-pills"></div><div id="listen-content"></div>`;
+  renderPills('listen-pills', state.topic, (id) => { state.topic = id; render(); });
+  
+  const data = LISTENING[state.topic];
+  if (!data) return;
+
+  const sentences = data.text.split(/(?<=[。！？])/);
+  document.getElementById('listen-content').innerHTML = `
+    <div class="panel">
+      <div style="display:flex; justify-content:space-between; margin-bottom:12px;">
+        <button type="button" class="btn-primary" id="btn-play-all">🔊 Play Story</button>
+        <span style="font-size:24px;">${data.emoji}</span>
+      </div>
+      ${sentences.filter(s=>s.trim()).map(s => `
+        <div class="listen-sentence">
+          <button type="button" class="icon-btn" onclick="speak('${s.replace(/'/g, "\\'")}')">🔊</button>
+          <span class="serif">${s}</span>
+        </div>
+      `).join('')}
+      <div style="background:var(--bg); border-radius:12px; padding:12px; font-size:14px; color:var(--inkSoft); line-height:1.5; margin-top:8px; font-weight:600;">
+        ${data.trans}
+      </div>
+    </div>
+    <div style="font-weight:800; font-size:16px; margin-top:16px; margin-bottom:8px;">🧠 Quiz!</div>
+    <div class="panel">
+      ${data.q.map((q, qi) => `
+        <div style="margin-bottom:12px;">
+          <div style="font-weight:700; margin-bottom:8px; font-size:15px;">${q.q}</div>
+          ${q.opts.map((opt, oi) => `
+            <button type="button" class="pill" style="display:block; width:100%; text-align:left; margin-bottom:6px; ${q._answered !== undefined ? (oi === q.a ? 'border-color:var(--good); background:var(--goodSoft); color:var(--good);' : (q._answered === oi ? 'border-color:var(--bad); background:var(--badSoft); color:var(--bad);' : '')) : ''}" data-q="${qi}" data-o="${oi}">${opt}</button>
+          `).join('')}
+        </div>
+      `).join('')}
+    </div>
+  `;
+
+  document.getElementById('btn-play-all').onclick = () => speak(data.text);
+  document.querySelectorAll('[data-q]').forEach(btn => {
+    btn.onclick = () => {
+      const qi = parseInt(btn.dataset.q);
+      const oi = parseInt(btn.dataset.o);
+      LISTENING[state.topic].q[qi]._answered = oi;
+      if(oi === LISTENING[state.topic].q[qi].a) { state.points += 10; state.streak++; } else { state.streak = 0; }
+      render();
+    };
+  });
+}
+
+function renderTalk(el) {
+  el.innerHTML = `<div class="pills" id="talk-pills"></div><div id="talk-content"></div>`;
+  renderPills('talk-pills', state.topic, (id) => { state.topic = id; render(); });
+  
+  const data = TALK[state.topic];
+  if (!data) return;
+
+  document.getElementById('talk-content').innerHTML = `
+    <div class="panel">
+      <div style="font-weight:800; margin-bottom:16px; font-size:16px;">📖 Read Along!</div>
+      <div class="dialogue-container">
+        ${data.map((line, i) => `
+          <div style="display:flex; flex-direction:column; gap:4px; margin-bottom:12px; ${i%2===0 ? 'align-items:flex-start' : 'align-items:flex-end'}">
+            <div class="dialogue-bubble zh" onclick="speak('${line.zh.replace(/'/g, "\\'")}')" style="cursor:pointer;">
+              <span class="serif" style="font-size:18px;">${line.zh}</span>
+            </div>
+            <div class="dialogue-bubble en" style="${i%2===0 ? 'align-self:flex-start;' : ''}">
+              ${line.en}
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+}
+
+// ============================================================
+// INIT
+// ============================================================
+document.getElementById('tabs').addEventListener('click', (e) => {
+  const tab = e.target.closest('.tab');
+  if (tab && tab.dataset.tab) { 
+    state.tab = tab.dataset.tab; 
+    render(); 
+  }
+});
+
+if ('speechSynthesis' in window) {
+  speechSynthesis.getVoices();
+  speechSynthesis.onvoiceschanged = () => speechSynthesis.getVoices();
+}
+
+render();
+</script>
+</body>
+</html>
+
+
